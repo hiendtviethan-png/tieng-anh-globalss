@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đọc – Nghe hiểu xã hội</title>
+<meta name="theme-color" content="#a8d8ea">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung/hoc.css">
+<style>:root{--acc:#a8d8ea;--acc2:#e6f5fa}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.steps div{border:2px solid var(--acc);background:var(--acc2);border-radius:14px;padding:8px 10px;font-size:15px;line-height:1.3}
+.steps b{display:block;font-size:16px}
+@media(min-width:700px){.steps{grid-template-columns:repeat(4,1fr)}}
+.guide{display:flex;gap:14px;align-items:center;background:#fffbea;border:2px solid #f3e2a5;border-radius:18px;padding:14px 16px;text-decoration:none;color:inherit}
+.guide b{display:block;font-size:1.05em}.guide small{display:block;opacity:.8;line-height:1.4}.guide i{font-style:normal;font-size:1.8em}</style>
+</head>
+<body>
+<div id="app"><p style="padding:20px">Đang mở…</p></div>
+<script src="cap1.js"></script>
+<script src="cap2.js"></script>
+<script src="cap3.js"></script>
+<script src="cap4.js"></script>
+<script>
+/* Mỗi chủ đề là một vấn đề xã hội, học trong 2 buổi: Đọc (cuối buổi viết giải pháp) và Nghe (cuối buổi nói ý kiến).
+   Câu QX là câu hỏi tư duy theo 4 bước: Vấn đề – Nguyên nhân – Giải pháp – Đánh giá. Mỗi tuần 2 buổi. */
+var LV=[];
+(window.DN||[]).forEach(function(txt){var C=null,U=null,sec=null;
+ txt.split('\n').forEach(function(line){var sp=line.indexOf(' '),c=sp<0?line:line.slice(0,sp),p=line.slice(sp+1).split('|').map(function(x){return x.replace(/¶/g,'\n')});
+  if(c=='L'){C={n:+p[0],h:p[1],band:p[2],sub:p[3],U:[]};LV.push(C)}
+  else if(c=='I')C.intro={h:p[0],p:p[1]};
+  else if(c=='U'){U={en:p[0],vi:p[1],D:{q:[],x:[]},N:{q:[],x:[]}};C.U.push(U)}
+  else if(c=='#D')sec=U.D;else if(c=='#N')sec=U.N;
+  else if(c=='K')sec.k={h:p[0],p:p[1]};
+  else if(c=='V')(sec.voc=sec.voc||[]).push({w:p[0],s:p[1],m:p[2],vi:p[3]});
+  else if(c=='T')sec.title=p[0];
+  else if(c=='A')(sec.lines=sec.lines||[]).push([p[0],p[1],p[2]]);
+  else if(c=='P')(sec.text=sec.text||[]).push([p[0],p[1]]);
+  else if(c=='QC')sec.q.push({o:[p[1],p[2],p[3],p[4]].filter(Boolean),q:p[0],why:p[5],vi:p[6]});
+  else if(c=='QF')sec.q.push({o:[p[1]].concat(['TRUE','FALSE','NOT GIVEN'].filter(function(x){return x!=p[1]})),fixed:1,order:['TRUE','FALSE','NOT GIVEN'],q:p[0],why:p[2],vi:p[3]});
+  else if(c=='QY')sec.q.push({o:[p[1]].concat(['YES','NO','NOT GIVEN'].filter(function(x){return x!=p[1]})),fixed:1,order:['YES','NO','NOT GIVEN'],q:p[0],why:p[2],vi:p[3]});
+  else if(c=='QT')sec.q.push({a:p[1].split('^'),q:p[0],why:p[2],vi:p[3]});
+  else if(c=='QX')sec.x.push({kind:p[0].indexOf('Tư duy')==0?p[0]:'Tư duy · '+p[0],o:[p[2],p[3],p[4],p[5]].filter(Boolean),q:p[1],why:p[6],vi:p[7]});
+  else if(c=='S')(sec.say=sec.say||[]).push({s:p[0],vi:p[1]});
+  else if(c=='ES')sec.es={kind:'Viết · '+p[0],q:p[1],min:+p[2],chk:p[3].split(';'),vi:p[4],hint:p[5],model:[]};
+  else if(c=='EM')sec.es.model.push([p[0],p[1]]);
+  else if(c=='SQ')sec.sq={kind:'Nói · Ý kiến của em',q:p[0],model:p[1],mvi:p[2],prep:+p[3]||0,talk:+p[4]||30,cue:[]};
+  else if(c.trim()&&c.slice(0,2)!='/*'&&c.slice(0,1)!='*')console.warn('Dòng lạ:',line);
+ })});
+/* giọng đọc: người nói thứ nhất giọng nữ, thứ hai giọng nam, xen kẽ */
+LV.forEach(function(C){C.U.forEach(function(U){var who=[];(U.N.lines||[]).forEach(function(l){if(who.indexOf(l[0])<0)who.push(l[0]);l[3]=who.indexOf(l[0])%2?'m':''})})});
+function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function vocab(sec){return{t:'learn',kind:'Từ vựng cần biết',f:'',m:sec.voc.map(function(v){return v.w+' = '+v.m}).join(' · '),ex:sec.voc.map(function(v){return[v.s,v.vi]})}}
+function pqN(U,q,i){return Object.assign({t:'pq',lines:U.N.lines,title:'Bài nghe: '+U.N.title,auto:i==0,max:3},q)}
+function pqD(U,q){return Object.assign({t:'pq',text:U.D.text,title:'Bài đọc: '+U.D.title,max:3},q)}
+var STEP='Khi gặp câu hỏi “Tư duy”, em hãy nghĩ theo 4 bước: Vấn đề → Nguyên nhân → Giải pháp → Đánh giá. Sau khi chọn, bấm “Giải thích” để xem cách suy nghĩ.';
+var levels=[],no=0,k=0;
+LV.forEach(function(C,ci){
+ var X={h:'Cấp '+C.n+': '+C.h+' · '+C.band,sub:C.sub,lessons:[]},packs=[];
+ C.U.forEach(function(U,ui){var pk=++k;packs.push(pk);
+  [['D','Đọc','Reading'],['N','Nghe','Listening']].forEach(function(s,si){no++;var sec=U[s[0]],first=ui==0&&si==0;
+   X.lessons.push({id:(s[0]=='D'?'r':'l')+pk,no:no,pk:pk,pks:[pk],st:C.n,time:'25 phút',title:s[1]+' · '+U.vi,sub:s[2]+' · '+U.en,
+    items:function(){var o=[];
+     if(first&&C.intro)o.push({t:'note',kind:'Cấp '+C.n+' · '+C.band,h:C.intro.h,p:C.intro.p,btn:'Em sẵn sàng rồi'});
+     if(sec.k)o.push({t:'note',kind:'Kiến thức xã hội · '+U.vi,h:sec.k.h,p:sec.k.p,btn:'Đọc xong'});
+     o.push(vocab(sec));
+     sec.q.forEach(function(q,i){o.push(s[0]=='N'?pqN(U,q,i):pqD(U,q))});
+     sec.x.forEach(function(q){o.push(s[0]=='N'?pqN(U,q,1):pqD(U,q))});
+     if(s[0]=='N'){(sec.say||[]).forEach(function(x){o.push({t:'say',kind:'Nói theo bài nghe',s:x.s,vi:x.vi})});if(sec.sq)o.push(Object.assign({t:'speak'},sec.sq))}
+     else if(sec.es)o.push(Object.assign({t:'essay'},sec.es));
+     return o}});
+  });
+ });
+ no++;
+ X.lessons.push({id:'on'+C.n,no:no,st:C.n,pks:packs.slice(),time:'25 phút',title:'Ôn tập cấp '+C.n,sub:'Trộn câu hỏi Đọc, Nghe và Tư duy · không phải bài thi',
+  items:function(){var o=[{t:'note',kind:'Ôn tập cấp '+C.n,h:'Em đã học xong '+C.U.length+' vấn đề của cấp '+C.n+'!',p:'Buổi này trộn câu hỏi từ các bài đã học, có cả câu hỏi Tư duy.\nĐúng từ 60% trở lên là em sẵn sàng lên cấp tiếp theo. '+STEP,btn:'Bắt đầu ôn tập'}];
+   C.U.forEach(function(U){mix(U.D.q).slice(0,1).forEach(function(q){o.push(pqD(U,q))});mix(U.D.x).slice(0,1).forEach(function(q){o.push(pqD(U,q))});mix(U.N.q).slice(0,1).forEach(function(q){o.push(pqN(U,q,1))});mix(U.N.x).slice(0,1).forEach(function(q){o.push(pqN(U,q,1))})});
+   return o}});
+ levels.push(X);
+});
+var j=0;levels.forEach(function(L){L.lessons.forEach(function(l){l.when='Tuần '+(Math.floor(j/2)+1)+' · Buổi '+(j%2+1);j++})});
+window.KHOA={key:'dn.v1',title:'Đọc – Nghe hiểu xã hội',
+ sub:'Mỗi chủ đề là một vấn đề thật của cuộc sống. Em đọc và nghe bằng tiếng Anh, học kiến thức xã hội và tập giải quyết vấn đề. '+levels.length+' cấp từ band 4.5 đến 7.5+, '+j+' buổi, mỗi tuần 2 buổi, khoảng '+Math.ceil(j/2)+' tuần.',
+ back:'../index.html',
+ top:function(){return'<div class="steps"><div><b>1. Vấn đề</b>Chuyện gì xảy ra? Ai bị ảnh hưởng?</div><div><b>2. Nguyên nhân</b>Vì sao? Đâu là nguyên nhân gốc?</div><div><b>3. Giải pháp</b>Có thể làm gì? Ai làm?</div><div><b>4. Đánh giá</b>Cách nào tốt nhất? Điểm yếu?</div></div><a class="guide" href="../ielts/huong-dan.html#ky-nang"><i>🧭</i><span><b>Cách học Đọc và Nghe hiệu quả</b><small>Xem hướng dẫn tự học: đọc lướt, tìm ý, nghe một lần trước, nói đuổi, chép chính tả.</small></span></a>'},
+ levels:levels,
+ tips:['Mỗi tuần 2 buổi là đủ: một buổi Đọc, một buổi Nghe cùng một chủ đề.','Đầu buổi có thẻ “Kiến thức xã hội” bằng tiếng Việt. Em đọc kỹ để hiểu vấn đề trước khi học bằng tiếng Anh.',STEP,'Bài viết cuối buổi Đọc và bài nói cuối buổi Nghe không chấm điểm. Hãy viết và nói ý kiến THẬT của em, rồi so với bài mẫu.','Câu hỏi Tư duy không có đáp án “đẹp” sẵn trong bài. Em phải suy luận, nên sai là chuyện bình thường. Đọc kỹ phần Giải thích để học cách nghĩ.','Thử áp dụng: sau mỗi chủ đề, kể cho bố mẹ hoặc bạn bè nghe một điều em học được.']};
+</script>
+<script src="../chung/hoc.js"></script>
+</body>
+</html>
