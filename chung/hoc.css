@@ -125,3 +125,18 @@ input.t{font:inherit;font-size:19px;width:100%;border:2px solid var(--sea2);bord
  .ops button::before{content:counter(k);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:6px;border:1.5px solid currentColor;opacity:.45;font-size:14px;line-height:22px;text-align:center;font-weight:700}
 }
 @media(prefers-reduced-motion:no-preference){.main,.ops button{transition:background .15s}}
+
+/* IELTS: bài nghe, bài đọc, viết, nói */
+.np{display:grid;gap:6px}
+.psg{border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:#fbfdfd;display:grid;gap:8px}
+details.psg{max-height:52vh;overflow:auto}
+details.psg summary{font-weight:800;cursor:pointer;font-size:18px}
+.psg .pp{margin:0 0 4px;line-height:1.55}
+.psg .q{font-size:19px}
+.ta{width:100%;min-height:220px;border:2px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:17px;color:var(--sea);resize:vertical}
+.ta:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.box .opt{margin-top:6px;color:var(--sea)}
+.box .pp{margin:6px 0}
+.cue{margin:0;padding-left:22px}
+.timer{font-size:22px;font-weight:800;color:var(--coral);min-height:30px;margin:0}
+@media(min-width:900px){details.psg{max-height:60vh}.ta{min-height:280px}}

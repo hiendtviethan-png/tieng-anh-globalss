@@ -1,6 +1,6 @@
 /* Bộ máy học chung cho mục Giao tiếp và Ngữ pháp.
    Mỗi mục khai báo window.KHOA = {key, title, sub, tips, levels:[{h, sub, lessons:[{id, no, title, sub, time, pks:[số gói âm thanh], items:function(){return [...]}}]}]}
-   Các dạng bài (t): learn, dlg, choose, sit, type, rw, order, listen, say. */
+   Các dạng bài (t): learn, dlg, choose, sit, type, rw, order, listen, say; thêm cho IELTS: pq (bài nghe / bài đọc dài có câu hỏi), essay (viết bài), speak (nói theo câu hỏi giám khảo). */
 (function(){
 'use strict';
 var K=window.KHOA,app=document.getElementById('app'),st;
@@ -86,7 +86,8 @@ function frame(kind){
 function foot(h,c){$('#f').className='foot '+(c||'');$('#fi').innerHTML=h}
 function cont(lbl){foot('<button class="main" id="c">'+(lbl||'Tiếp tục')+'</button>');$('#c').onclick=next}
 function next(){stop();qi++;if(qi>=Q.length&&wrong.length&&!again){again=true;Q=Q.concat([{t:'note',h:'Ôn lại câu sai',p:'Em làm lại '+wrong.length+' câu vừa sai. Lần này không tính điểm.'}],wrong.map(function(x){var y=Object.assign({},x);y.re=1;return y}))}if(qi>=Q.length)return done();show()}
-function show(){var it=Q[qi],b=frame();R[it.t](it,b)}
+var tick=null;function untick(){if(tick){clearInterval(tick);tick=null}}
+function show(){untick();var it=Q[qi],b=frame();R[it.t](it,b)}
 function tools(it,after){
  var h='<div class="tools">';
  if(it.vi)h+='<button data-tg="vi" aria-pressed="'+(st.vi?'true':'false')+'">Dịch tiếng Việt</button>';
@@ -112,7 +113,7 @@ function verdict(ok,it,ans){
 function head(it,def){return'<p class="kind">'+(it.re?'Làm lại · ':'')+esc(it.kind||def)+'</p>'}
 function gapped(q){return hl(q).replace(/_{2,}/g,'<span class="gap">?</span>')}
 var R={
- note:function(it,b){b.innerHTML='<p class="q">'+esc(it.h)+'</p><p>'+esc(it.p)+'</p>';cont('Bắt đầu')},
+ note:function(it,b){b.innerHTML=(it.kind?head(it,''):'')+'<p class="q">'+esc(it.h)+'</p><div class="np">'+hl(it.p).replace(/\n/g,'<br>')+'</div>';cont(it.btn||'Bắt đầu')},
  learn:function(it,b){
   b.innerHTML=head(it,'Cấu trúc')+'<div class="fm">'+(it.f?'<div class="f">'+fm(it.f)+'</div>':'')+'<div class="m">'+esc(it.m)+'</div></div>'+
    (it.x?'<div class="tools"><button data-tg="hx2" aria-pressed="false">Giải thích</button><button data-tg="vi2" aria-pressed="'+(st.vi?'true':'false')+'">Dịch tiếng Việt</button></div><div class="box hide" id="hx2">'+esc(it.x).replace(/\n/g,'<br>')+'</div>':'<div class="tools"><button data-tg="vi2" aria-pressed="'+(st.vi?'true':'false')+'">Dịch tiếng Việt</button></div>')+
@@ -165,6 +166,59 @@ var R={
    '<div class="rec"><button id="p1">Nghe mẫu</button><button id="p2">Nghe chậm</button><button class="r" id="rc">Bấm để nói</button><button id="me" disabled>Nghe lại giọng em</button></div><p class="heard mut" id="hd">Nghe mẫu, rồi bấm “Bấm để nói” và đọc to câu trên. Bấm lần nữa để dừng.</p>';
   $('#p1').onclick=function(){speak(it.s,it.v)};$('#p2').onclick=function(){speak(it.s,it.v,true)};setTimeout(function(){speak(it.s,it.v)},300);
   wireRec(it);cont('Em nói được rồi');
+ },
+ /* IELTS: một câu hỏi gắn với bài nghe (lines) hoặc bài đọc (text) */
+ pq:function(it,b){
+  var nghe=!!it.lines,h=head(it,nghe?'Listening':'Reading');
+  if(nghe)h+='<div class="psg nghe"><p class="mut">'+esc(it.title||'Bài nghe')+'</p><div class="tools"><button id="pa">Nghe bài</button><button id="ps">Nghe chậm</button><button id="pt" disabled>Xem lời bài nghe</button></div><div class="dl hide" id="tr">'+it.lines.map(function(l,i){return'<button class="ln'+(i%2?' b':'')+'" data-i="'+i+'"><span class="sp">'+esc(l[0])+'</span><span class="en">'+hl(l[1])+'</span><span class="vi'+(st.vi?'':' hide')+'">'+esc(l[2]||'')+'</span></button>'}).join('')+'</div></div>';
+  else h+='<details class="psg" open><summary>'+esc(it.title||'Bài đọc')+'</summary><div class="tools"><button data-tg="pv" aria-pressed="'+(st.vi?'true':'false')+'">Dịch bài đọc</button></div>'+it.text.map(function(p){return'<p class="pp">'+hl(p[0])+'</p><p class="vi pv'+(st.vi?'':' hide')+'">'+esc(p[1]||'')+'</p>'}).join('')+'</details>';
+  var tf=it.o&&it.fixed,opts=it.o?(tf?it.o.map(function(x,i){return{x:x,i:i}}).sort(function(a,c){return it.order.indexOf(a.x)-it.order.indexOf(c.x)}):mix(it.o.map(function(x,i){return{x:x,i:i}}))):null;
+  h+='<p class="sent">'+gapped(it.q)+'</p>'+tools(it);
+  h+=opts?'<div class="ops'+(it.one||tf?' one':'')+'">'+opts.map(function(o){return'<button data-i="'+o.i+'">'+esc(o.x)+'</button>'}).join('')+'</div>':'<label class="mut" for="in">Em gõ đáp án (tối đa '+(it.max||3)+' từ):</label><input class="t" id="in" autocomplete="off" autocapitalize="off" spellcheck="false">';
+  b.innerHTML=h;wireTools(it);
+  function play(slow){var i=0;stop();(function go(){if(i>=it.lines.length)return;var l=it.lines[i++];speak(l[1],l[3],slow,function(){setTimeout(go,slow?500:300)})})()}
+  if(nghe){$('#pa').onclick=function(){play(false)};$('#ps').onclick=function(){play(true)};if(it.auto)setTimeout(function(){play(false)},400);
+   $('#pt').onclick=function(){$('#tr').classList.toggle('hide')};
+   $$('#tr .ln').forEach(function(x){x.onclick=function(){var l=it.lines[+x.dataset.i];stop();x.classList.add('on');speak(l[1],l[3],false,function(){x.classList.remove('on')})}})}
+  else{var v=$('[data-tg=pv]');v.onclick=function(){var on=v.getAttribute('aria-pressed')!='true';v.setAttribute('aria-pressed',on);$$('.pv').forEach(function(x){x.classList.toggle('hide',!on)})}}
+  function fin(){if(nghe){$('#pt').disabled=false}}
+  if(opts){foot('<p class="mut" style="margin:0">'+(nghe?'Nghe bài rồi chọn đáp án. Em được nghe lại nhiều lần.':'Đọc bài rồi chọn đáp án.')+'</p>');
+   $$('.ops button').forEach(function(x){x.onclick=function(){var ok=x.dataset.i=='0';score(it,ok);$$('.ops button').forEach(function(z){z.disabled=true;if(z.dataset.i=='0')z.classList.add('y')});if(!ok)x.classList.add('n');fin();verdict(ok,it,it.o[0])}})}
+  else check(it,function(){return $('#in').value},function(v){if(same(v,it.a))return true;var n=norm(v);return it.a.some(function(a){var m=norm(a);return n.replace(/^(a|an|the) /,'')==m.replace(/^(a|an|the) /,'')})},it.a[0]),$('#c').addEventListener('click',fin);
+ },
+ /* IELTS Writing: viết tự do, đếm từ, tự kiểm tra, xem bài mẫu */
+ essay:function(it,b){
+  st.w=st.w||{};var key=L.id+':'+qi;
+  b.innerHTML=head(it,'Writing')+'<div class="psg"><p class="q">'+hl(it.q).replace(/\n/g,'<br>')+'</p></div>'+tools(it)+
+   '<label class="mut" for="ta">Em viết bài ở đây (nên có khoảng '+it.min+' từ). Bài được lưu lại trên máy.</label><textarea class="ta" id="ta" spellcheck="true"></textarea><p class="mut" id="wc"></p>'+
+   '<div class="box hide" id="ck"><b>Em tự kiểm tra bài của mình</b>'+it.chk.map(function(c,i){return'<label class="opt"><input type="checkbox"> '+esc(c)+'</label>'}).join('')+'</div>'+
+   '<div class="box hide" id="md"><b>Bài mẫu</b><div class="tools"><button data-tg="mv" aria-pressed="false">Dịch bài mẫu</button></div>'+it.model.map(function(p){return'<p class="pp">'+hl(p[0])+'</p><p class="vi mv hide">'+esc(p[1]||'')+'</p>'}).join('')+'<p class="mut">Phần <mark>tô màu</mark> là cụm từ hay em nên dùng lại.</p></div>';
+  wireTools(it);var ta=$('#ta');ta.value=st.w[key]||'';
+  function wc(){var n=(ta.value.trim().match(/\S+/g)||[]).length;$('#wc').textContent=n+' / '+it.min+' từ'+(n>=it.min?' · Đủ độ dài rồi!':'');st.w[key]=ta.value;save();return n}
+  ta.oninput=wc;wc();
+  var mv=$('[data-tg=mv]');mv.onclick=function(){var on=mv.getAttribute('aria-pressed')!='true';mv.setAttribute('aria-pressed',on);$$('.mv').forEach(function(x){x.classList.toggle('hide',!on)})};
+  foot('<button class="main" id="c">Xong, xem bài mẫu</button><button id="sk" style="width:100%;margin-top:6px">Chưa viết được, cho em xem bài mẫu trước</button>');
+  function show2(){$('#ck').classList.remove('hide');$('#md').classList.remove('hide');it._done=1;fillHx(it);$('#ck').scrollIntoView({behavior:'smooth',block:'start'});cont('Tiếp tục')}
+  $('#c').onclick=show2;$('#sk').onclick=show2;
+ },
+ /* IELTS Speaking: nghe câu hỏi, chuẩn bị, nói có giờ, ghi âm, xem câu trả lời mẫu */
+ speak:function(it,b){
+  b.innerHTML=head(it,'Speaking')+'<div class="psg"><p class="mut">Giám khảo hỏi:</p><p class="q">'+hl(it.q)+'</p>'+(it.cue&&it.cue.length?'<p class="mut">Em nên nói về:</p><ul class="cue">'+it.cue.map(function(c){return'<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')+'</div>'+tools(it)+
+   '<div class="rec"><button id="p1">Nghe câu hỏi</button>'+(it.prep?'<button id="pp">Chuẩn bị '+it.prep+' giây</button>':'')+'<button class="r" id="rc">Bắt đầu nói ('+it.talk+' giây)</button><button id="me" disabled>Nghe lại giọng em</button></div><p class="timer" id="tm"></p><p class="heard mut" id="hd">Em trả lời thành câu đầy đủ, nói thêm lý do hoặc ví dụ. Không cần hoàn hảo.</p>'+
+   '<div class="box hide" id="md"><b>Câu trả lời mẫu</b><div class="tools"><button id="pm">Nghe mẫu</button><button data-tg="mv" aria-pressed="false">Dịch</button></div><p class="pp">'+hl(it.model)+'</p><p class="vi mv hide">'+esc(it.mvi||'')+'</p><p class="mut">Em đọc to câu mẫu một lần, rồi tự trả lời lại theo ý của mình.</p></div>';
+  wireTools(it);var q=it.q,qv=it.qv||'m';$('#p1').onclick=function(){speak(q,qv)};setTimeout(function(){speak(q,qv)},300);
+  var tm=$('#tm');function count(n,lbl,end){untick();var t=n;tm.textContent=lbl+': '+t+' giây';tick=setInterval(function(){t--;tm.textContent=lbl+': '+t+' giây';if(t<=0){untick();tm.textContent=lbl+': hết giờ';end&&end()}},1000)}
+  if(it.prep)$('#pp').onclick=function(){stop();count(it.prep,'Thời gian chuẩn bị',function(){tm.textContent='Hết giờ chuẩn bị. Em bấm “Bắt đầu nói”.'})};
+  var btn=$('#rc'),me=$('#me'),hd=$('#hd'),mr=null,chunks=[],url=null,on=false,sr=null,SR=window.SpeechRecognition||window.webkitSpeechRecognition,said='';
+  btn.onclick=function(){if(on)return halt();stop();on=true;said='';btn.classList.add('on');btn.textContent='Đang nói… bấm để dừng';count(it.talk,'Thời gian nói',halt);
+   if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder){navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){chunks=[];mr=new MediaRecorder(s);mr.ondataavailable=function(e){chunks.push(e.data)};mr.onstop=function(){s.getTracks().forEach(function(t){t.stop()});url=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));me.disabled=false};mr.start()}).catch(function(){hd.textContent='Máy chưa cho dùng micro. Em cứ nói to theo đồng hồ, rồi xem câu trả lời mẫu.'})}
+   if(SR){try{sr=new SR();sr.lang='en-GB';sr.continuous=true;sr.interimResults=false;sr.onresult=function(e){said='';for(var i=0;i<e.results.length;i++)said+=e.results[i][0].transcript+' ';var n=(said.trim().match(/\S+/g)||[]).length;hd.innerHTML='Máy nghe được khoảng <b>'+n+' từ</b>: '+esc(said)};sr.onerror=function(){};sr.start()}catch(e){sr=null}}
+  };
+  function halt(){if(!on)return;on=false;untick();btn.classList.remove('on');btn.textContent='Nói lại';tm.textContent='Xong lượt nói.';try{if(mr&&mr.state!='inactive')mr.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}$('#md').classList.remove('hide');it._done=1}
+  me.onclick=function(){if(url){stop();cur=new Audio(url);cur.play()}};
+  $('#pm').onclick=function(){speak(it.model,'')};
+  var mv=$('[data-tg=mv]');mv.onclick=function(){var on2=mv.getAttribute('aria-pressed')!='true';mv.setAttribute('aria-pressed',on2);$('.mv').classList.toggle('hide',!on2)};
+  foot('<button class="main" id="c">Tiếp tục</button><button id="sm" style="width:100%;margin-top:6px">Xem câu trả lời mẫu</button>');$('#c').onclick=function(){halt();next()};$('#sm').onclick=function(){$('#md').classList.remove('hide');$('#md').scrollIntoView({behavior:'smooth',block:'start'})};
  }
 };
 function check(it,get,ok,ans){
@@ -200,7 +254,7 @@ document.addEventListener('keydown',function(k){var t=k.target,tg=t&&t.tagName;i
  if(k.key=='Enter'&&tg!='BUTTON'&&tg!='A'){var c=document.getElementById('c');if(c&&!c.disabled){k.preventDefault();c.click()}}});
 /* cho công cụ tạo âm thanh: danh sách câu cần đọc theo từng gói */
 window.allSounds=function(){var O={};all().forEach(function(l){if(!l.pk)return;var S=O[l.pk]=O[l.pk]||[];function a(t,v){if(t)S.push((v||'')+'|'+plain(t).trim())}
- for(var r=0;r<12;r++)l.items().forEach(function(it){if(it.ex)it.ex.forEach(function(e){a(e[0],it.v)});if(it.lines)it.lines.forEach(function(x){a(x[1],x[3])});if(it.full)a(it.full,it.v);if(it.t=='listen'||it.t=='say')a(it.s,it.v)})});
+ for(var r=0;r<12;r++)l.items().forEach(function(it){if(it.ex)it.ex.forEach(function(e){a(e[0],it.v)});if(it.lines)it.lines.forEach(function(x){a(x[1],x[3])});if(it.full)a(it.full,it.v);if(it.t=='listen'||it.t=='say')a(it.s,it.v);if(it.t=='speak'){a(it.q,it.qv||'m');a(it.model,'')}})});
  Object.keys(O).forEach(function(k){O[k]=Array.from(new Set(O[k]))});return O};
 window.KHOA_API={start:start,home:home,all:all,cur:function(){return Q&&Q[qi]},norm:norm};
 home();

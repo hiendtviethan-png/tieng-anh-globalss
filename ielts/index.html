@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IELTS từng bước – từ band 4.0 đến 6.5</title>
+<meta name="theme-color" content="#c9b8f0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung/hoc.css">
+<style>:root{--acc:#c9b8f0;--acc2:#efe9fc}</style>
+</head>
+<body>
+<div id="app"><p style="padding:20px">Đang mở…</p></div>
+<script src="chang1.js"></script>
+<script src="chang2.js"></script>
+<script src="chang3.js"></script>
+<script src="chang4.js"></script>
+<script>
+/* Mỗi chủ đề học trong 4 buổi: Nghe, Đọc, Viết, Nói. Cuối mỗi chặng có 1 buổi ôn tập nhẹ. Mỗi tuần 3 buổi. */
+var CH=[];
+(window.IE||[]).forEach(function(txt){var C=null,U=null,sec=null,F=null,T=null;
+ txt.split('\n').forEach(function(line){var sp=line.indexOf(' '),c=sp<0?line:line.slice(0,sp),p=line.slice(sp+1).split('|').map(function(x){return x.replace(/¶/g,'\n')});
+  if(c=='C'){C={n:+p[0],h:p[1],band:p[2],sub:p[3],U:[]};CH.push(C)}
+  else if(c=='U'){U={en:p[0],vi:p[1],N:{},D:{},V:{},S:{}};C.U.push(U)}
+  else if(c=='#N')sec=U.N;else if(c=='#D')sec=U.D;else if(c=='#V')sec=U.V;else if(c=='#S')sec=U.S;
+  else if(c=='TIP')sec.tip={h:p[0],p:p[1]};
+  else if(c=='V')(sec.voc=sec.voc||[]).push({w:p[0],s:p[1],m:p[2],vi:p[3]});
+  else if(c=='T')sec.title=p[0];
+  else if(c=='A')(sec.lines=sec.lines||[]).push([p[0],p[1],p[2]]);
+  else if(c=='P')(sec.text=sec.text||[]).push([p[0],p[1]]);
+  else if(c=='QC')(sec.q=sec.q||[]).push({o:[p[1],p[2],p[3],p[4]].filter(Boolean),q:p[0],why:p[5],vi:p[6]});
+  else if(c=='QF')(sec.q=sec.q||[]).push({o:[p[1]].concat(['TRUE','FALSE','NOT GIVEN'].filter(function(x){return x!=p[1]})),fixed:1,order:['TRUE','FALSE','NOT GIVEN'],q:p[0],why:p[2],vi:p[3]});
+  else if(c=='QT')(sec.q=sec.q||[]).push({a:p[1].split('^'),q:p[0],why:p[2],vi:p[3]});
+  else if(c=='S')(sec.say=sec.say||[]).push({s:p[0],vi:p[1]});
+  else if(c=='F'){F={f:p[0],m:p[1],x:p[2],ex:[]};(sec.F=sec.F||[]).push(F)}
+  else if(c=='E')F.ex.push([p[0],p[1]]);
+  else if(c=='QO')(sec.ex=sec.ex||[]).push({t:'order',c:p[0].split(' / '),a:p[1].split('^'),vi:p[2],full:p[1].split('^')[0],why:'Câu đúng: '+p[1].split('^')[0]});
+  else if(c=='QW')(sec.ex=sec.ex||[]).push({t:'rw',q:p[0],s:p[1],a:p[2].split('^'),why:p[3],vi:p[4],full:p[2].split('^')[0]});
+  else if(c=='ES')sec.es={kind:'Writing · '+p[0],q:p[1],min:+p[2],chk:p[3].split(';'),vi:p[4],hint:p[5],model:[]};
+  else if(c=='EM')sec.es.model.push([p[0],p[1]]);
+  else if(c=='SQ')(sec.sq=sec.sq||[]).push({kind:'Speaking · '+p[0],q:p[1],model:p[2],mvi:p[3],prep:+p[4]||0,talk:+p[5]||30,cue:(p[6]||'').split(';').filter(Boolean)});
+  else if(c.trim()&&c.slice(0,2)!='/*')console.warn('Dòng lạ:',line);
+ })});
+/* giọng đọc: người nói thứ nhất giọng nữ, thứ hai giọng nam */
+CH.forEach(function(C){C.U.forEach(function(U){var who=[];(U.N.lines||[]).forEach(function(l){if(who.indexOf(l[0])<0)who.push(l[0]);l[3]=who.indexOf(l[0])%2?'m':''})})});
+function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function vocab(sec){return{t:'learn',kind:'Từ vựng cần biết',f:'',m:sec.voc.map(function(v){return v.w+' = '+v.m}).join(' · '),ex:sec.voc.map(function(v){return[v.s,v.vi]})}}
+function tipN(sec,kind){return{t:'note',kind:kind,h:sec.tip.h,p:sec.tip.p,btn:'Em hiểu rồi'}}
+function pqN(U,q,i){return Object.assign({t:'pq',lines:U.N.lines,title:'Bài nghe: '+U.N.title,auto:i==0,max:3,full:null},q)}
+function pqD(U,q){return Object.assign({t:'pq',text:U.D.text,title:'Bài đọc: '+U.D.title,max:3},q)}
+function spk(q){return Object.assign({t:'speak'},q)}
+var levels=[],no=0,k=0,SK=[['N','Nghe','Listening'],['D','Đọc','Reading'],['V','Viết','Writing'],['S','Nói','Speaking']];
+CH.forEach(function(C,ci){
+ var X={h:'Chặng '+C.n+': '+C.h+' · '+C.band,sub:C.sub,lessons:[]},packs=[];
+ C.U.forEach(function(U){var pk=++k;packs.push(pk);
+  SK.forEach(function(s){no++;var id=s[0].toLowerCase()+pk,sec=U[s[0]];
+   X.lessons.push({id:id,no:no,pk:pk,pks:[pk],time:'25 phút',title:s[1]+' · '+U.en,sub:s[2]+' · '+U.vi,
+    items:function(){var o=[tipN(sec,s[2]+' · '+U.vi)];
+     if(s[0]=='N'){o.push(vocab(sec));sec.q.forEach(function(q,i){o.push(pqN(U,q,i))});sec.say.forEach(function(x){o.push({t:'say',kind:'Nói theo bài nghe',s:x.s,vi:x.vi})})}
+     if(s[0]=='D'){o.push(vocab(sec));sec.q.forEach(function(q){o.push(pqD(U,q))})}
+     if(s[0]=='V'){sec.F.forEach(function(f){o.push({t:'learn',kind:'Cấu trúc để viết',f:f.f,m:f.m,x:f.x,ex:f.ex})});sec.ex.forEach(function(e){o.push(Object.assign({},e))});o.push(Object.assign({t:'essay'},sec.es))}
+     if(s[0]=='S'){sec.F.forEach(function(f){o.push({t:'learn',kind:'Mẫu câu để nói',f:f.f,m:f.m,x:f.x,ex:f.ex})});sec.sq.forEach(function(q){o.push(spk(q))})}
+     return o}});
+  });
+ });
+ no++;
+ X.lessons.push({id:'on'+C.n,no:no,pks:packs.slice(),time:'30 phút',title:'Ôn tập chặng '+C.n,sub:'Tự đánh giá nhẹ nhàng · không phải bài thi',
+  items:function(){var o=[{t:'note',kind:'Ôn tập chặng '+C.n,h:'Em đã đi hết chặng '+C.n+'!',p:'Buổi này trộn câu hỏi Nghe, Đọc và Nói từ các chủ đề vừa học.\nĐây KHÔNG phải bài thi. Đúng từ 60% trở lên là em sẵn sàng sang chặng tiếp theo. Dưới 60% thì em học lại 1–2 buổi em thấy khó nhất rồi đi tiếp.',btn:'Bắt đầu ôn tập'}];
+   C.U.forEach(function(U){mix(U.N.q).slice(0,2).forEach(function(q,i){o.push(pqN(U,q,i))});mix(U.D.q).slice(0,2).forEach(function(q){o.push(pqD(U,q))})});
+   o.push(spk(mix(C.U[C.U.length-1].S.sq)[0]));return o}});
+ levels.push(X);
+});
+var j=0;levels.forEach(function(L){L.lessons.forEach(function(l){l.when='Tuần '+(Math.floor(j/3)+1)+' · Buổi '+(j%3+1);j++})});
+window.KHOA={key:'ie.v1',title:'IELTS từng bước',sub:'Lộ trình '+levels.length+' chặng từ band 4.0 đến 6.5. Mỗi chủ đề học 4 buổi: Nghe, Đọc, Viết, Nói, mỗi buổi khoảng 25 phút. Mỗi tuần 3 buổi, '+j+' buổi trong khoảng '+Math.ceil(j/3)+' tuần. Cuối mỗi chặng có 1 buổi ôn tập nhẹ.',
+ levels:levels,tips:['Học đúng thứ tự, mỗi tuần 3 buổi là đủ. Học đều quan trọng hơn học nhiều.','Ở đây em được nghe lại bài nghe nhiều lần. Lần đầu nghe không xem lời, sau khi trả lời thì bấm “Xem lời bài nghe” để học lại.','Bài đọc: đọc câu hỏi trước, tìm từ khóa, không cần hiểu hết từng chữ. Bấm “Dịch bài đọc” khi cần.','Bài viết và bài nói không chấm điểm. Em cứ viết, cứ nói rồi so với bài mẫu, mỗi lần học lại một vài cụm từ hay.','Đúng từ 60% là đạt. Câu sai sẽ được làm lại cuối buổi, không tính điểm.','Trên máy tính: phím 1–4 để chọn đáp án, Enter để tiếp tục.']};
+</script>
+<script src="../chung/hoc.js"></script>
+</body>
+</html>

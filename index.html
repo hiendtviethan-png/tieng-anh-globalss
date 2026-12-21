@@ -51,7 +51,7 @@ footer{color:var(--mut);font-size:15px;padding-bottom:30px}
 @media(prefers-reduced-motion:no-preference){.plane{animation:fly 9s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(46px,-10px)}}}
 
 /* MAY TINH */
-@media(min-width:900px){body{font-size:19px}.in{max-width:1000px;padding:0 28px}.scene{max-width:560px}.cards{grid-template-columns:repeat(3,1fr)}.cards.ext{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){body{font-size:19px}.in{max-width:1000px;padding:0 28px}.scene{max-width:560px}.cards{grid-template-columns:repeat(3,1fr)}.cards.ext{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -59,7 +59,7 @@ footer{color:var(--mut);font-size:15px;padding-bottom:30px}
   <div class="in">
     <small>Global Success</small>
     <h1>Tiếng Anh tự học</h1>
-    <p id="hi">Từ lớp 3 đến lớp 12, học trên điện thoại hoặc máy tính. Em chọn lớp của mình để bắt đầu, hoặc học thêm giao tiếp và ngữ pháp.</p>
+    <p id="hi">Từ lớp 3 đến lớp 12, học trên điện thoại hoặc máy tính. Em chọn lớp của mình để bắt đầu, hoặc học thêm giao tiếp, ngữ pháp và luyện IELTS.</p>
   </div>
   <div id="sc"></div>
 </header>
@@ -97,7 +97,8 @@ LV.forEach(function(L){h+='<section class="lv"><h2>'+L.t+'<span>'+L.s+'</span></
  h+='</div></section>'});
 /* HỌC THÊM: dành cho mọi lớp và người lớn */
 var EXT=[{k:'gt.v1',href:'giao-tiep/index.html',ic:'💬',c:'#a9d8c8',t:'Tiếng Anh giao tiếp',d:'5 cấp độ từ cơ bản đến nâng cao · 40 chủ đề · 240 mẫu câu',tot:80,w:'Mỗi tuần 3 buổi, mỗi buổi 25 phút'},
- {k:'np.v1',href:'ngu-phap/index.html',ic:'✍️',c:'#f4b3c2',t:'84 cấu trúc ngữ pháp',d:'Công thức, ý nghĩa, ví dụ và 10 câu bài tập cho mỗi cấu trúc',tot:48,w:'Mỗi tuần 3 buổi, mỗi buổi 20–25 phút'}];
+ {k:'np.v1',href:'ngu-phap/index.html',ic:'✍️',c:'#f4b3c2',t:'84 cấu trúc ngữ pháp',d:'Công thức, ý nghĩa, ví dụ và 10 câu bài tập cho mỗi cấu trúc',tot:48,w:'Mỗi tuần 3 buổi, mỗi buổi 20–25 phút'},
+ {k:'ie.v1',href:'ielts/index.html',ic:'🎯',c:'#c9b8f0',t:'IELTS từng bước',d:'4 chặng từ band 4.0 đến 6.5 · Nghe, Đọc, Viết, Nói theo dạng đề thi thật',tot:52,w:'Mỗi tuần 3 buổi, mỗi buổi 25 phút · khoảng 18 tuần'}];
 h+='<section class="lv"><h2>Học thêm<span>Dành cho học sinh từ lớp 6 trở lên và người lớn muốn học thêm</span></h2><div class="cards ext">';
 EXT.forEach(function(x){var p=prog(x.k),d=Math.min(p.d,x.tot),pc=Math.round(d*100/x.tot);if(p.name&&!name)name=p.name;
  h+='<a class="g on" href="'+x.href+'"><span class="no" style="background:'+x.c+';font-size:38px" aria-hidden="true">'+x.ic+'</span><span class="tx"><b>'+x.t+'</b><em>'+x.d+'</em><em>'+x.w+' · '+x.tot+' buổi</em>'+
