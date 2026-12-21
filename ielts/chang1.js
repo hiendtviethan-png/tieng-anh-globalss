@@ -19,6 +19,7 @@
  SQ phần thi|câu hỏi|câu trả lời mẫu|nghĩa|giây chuẩn bị|giây nói|ý gợi ý;… */
 var IE=window.IE||[];
 IE.push(`C 1|Khởi động|Band 4.0–4.5|Làm quen 4 kỹ năng IELTS với chủ đề gần gũi, câu ngắn, nghe chậm. Không cần vội.
+I Chào mừng em đến với IELTS!|Chặng 1 giúp em làm quen với 4 kỹ năng của bài thi IELTS qua những chủ đề rất gần gũi: gia đình, sinh hoạt, ăn uống.¶Em chưa cần lo về điểm số. Mục tiêu của chặng này là:¶• Nghe được thông tin đơn giản: tên, số, ngày tháng.¶• Đọc đoạn văn ngắn và tìm chi tiết.¶• Viết đoạn văn 60–80 từ.¶• Trả lời câu hỏi Part 1 bằng 2–3 câu.¶Mẹo: mỗi buổi chỉ 25 phút. Học đều 3 buổi mỗi tuần tốt hơn học dồn 3 tiếng vào Chủ nhật.
 U Family and hometown|Gia đình và quê hương
 #N
 TIP Làm quen IELTS Listening|Bài thi Nghe có 4 phần, 40 câu, mỗi bài chỉ được nghe MỘT lần khi thi thật.¶Ở đây em được nghe lại thoải mái. Mục tiêu bây giờ là làm quen, chưa cần nhanh.¶Mẹo: đọc câu hỏi TRƯỚC khi nghe, đoán xem cần điền tên, số hay ngày tháng.

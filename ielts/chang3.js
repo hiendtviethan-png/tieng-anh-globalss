@@ -1,6 +1,7 @@
 /* IELTS – CHẶNG 3: TĂNG TỐC (mục tiêu band 5.5–6.0). Cách viết như chang1.js */
 var IE=window.IE||[];
 IE.push(`C 3|Tăng tốc|Band 5.5–6.0|Bài nghe một người nói, bài đọc dài hơn, viết trọn Task 1 và Task 2, nói Part 2 đủ 2 phút và làm quen Part 3.
+I Chặng 3: tăng tốc|Đây là chặng giúp em đạt mức band 5.5–6.0, đủ cho nhiều trường đại học trong nước.¶Điều mới:¶• Bài nghe chỉ có một người nói, không ai hỏi lại.¶• Viết trọn bài Task 1 (150 từ) và Task 2 (200–250 từ).¶• Nói Part 2 đủ 2 phút và làm quen Part 3.¶Mẹo: với bài viết, đừng bỏ qua bước so sánh với bài mẫu. Gạch chân 3 cụm từ hay trong bài mẫu và dùng lại trong bài sau.
 U Environment|Môi trường
 #N
 TIP Nghe điền ghi chú (note completion)|Đề thường cho giới hạn: “NO MORE THAN TWO WORDS”. Viết quá số từ là sai, dù đúng ý.¶Từ cần điền thường xuất hiện y nguyên trong bài nghe. Kiểm tra chính tả và số ít / số nhiều.

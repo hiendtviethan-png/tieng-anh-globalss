@@ -1,6 +1,7 @@
 /* IELTS – CHẶNG 2: NỀN TẢNG (mục tiêu band 5.0). Cách viết như chang1.js */
 var IE=window.IE||[];
 IE.push(`C 2|Nền tảng|Band 5.0|Hội thoại dài hơn, câu hỏi TRUE / FALSE / NOT GIVEN, bắt đầu viết Task 1, Task 2 và nói Part 2.
+I Chặng 2: xây nền tảng|Em đã quen với dạng bài. Ở chặng này các bài dài hơn một chút và em bắt đầu viết theo đúng dạng đề thi.¶Điều mới:¶• Câu hỏi TRUE / FALSE / NOT GIVEN.¶• Viết Task 1 (mô tả biểu đồ) và tập từng phần của Task 2 (bài luận).¶• Nói Part 2: nói liền 1 phút theo đề.¶Mẹo: bắt đầu một cuốn sổ từ vựng. Mỗi buổi chép 3–5 từ kèm 1 câu ví dụ của chính em.
 U Education|Giáo dục
 #N
 TIP Câu hỏi trắc nghiệm khi nghe|Với câu hỏi nhiều lựa chọn, bài nghe thường nhắc tới CẢ BA phương án, nhưng chỉ một cái đúng.¶Hãy chú ý những từ đổi ý như “but”, “actually”, “in the end”: đáp án thường nằm ngay sau những từ này.

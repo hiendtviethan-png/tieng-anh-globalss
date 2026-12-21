@@ -54,10 +54,11 @@ function loadPacks(ps,cb){
 /* trang chủ */
 function all(){var a=[];K.levels.forEach(function(L){a=a.concat(L.lessons)});return a}
 function home(){
- stop();var A=all(),d=A.filter(function(l){return st.done[l.id]}).length,nx=A.filter(function(l){return!st.done[l.id]})[0];
+ stop();var A=all(),d=A.filter(function(l){return st.done[l.id]}).length,nx=A.filter(function(l){return!st.done[l.id]&&!(K.skip&&K.skip(l))})[0]||A.filter(function(l){return!st.done[l.id]})[0];
  var h='<header class="hero"><div class="in"><a class="back" href="'+(K.back||'../index.html')+'">← Trang chính</a><h1>'+K.title+'</h1><p>'+K.sub+'</p><div class="prog"><div class="bar"><u style="width:'+Math.round(d*100/A.length)+'%"></u></div><span>'+d+'/'+A.length+' buổi</span></div></div></header><main class="in">';
  if(nx)h+='<button class="go" id="nx"><small>'+(d?'Học tiếp':'Bắt đầu')+' · '+nx.when+'</small><b>'+nx.title+'</b><small>'+nx.sub+' · '+nx.time+'</small></button>';
  else h+='<div class="box"><b>Em đã học hết lộ trình. Giỏi quá!</b>Em có thể chọn bất kỳ buổi nào để ôn lại.</div>';
+ if(K.top)h+=K.top();
  h+='<label class="opt"><input type="checkbox" id="vi" '+(st.vi?'checked':'')+'> Luôn hiện nghĩa tiếng Việt</label>';
  K.levels.forEach(function(L,li){
   h+='<section class="lv"><h2>'+L.h+'<span>'+L.sub+'</span></h2><div class="ls">';

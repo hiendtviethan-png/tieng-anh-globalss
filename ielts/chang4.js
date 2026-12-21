@@ -1,6 +1,7 @@
 /* IELTS – CHẶNG 4: VỀ ĐÍCH (mục tiêu band 6.5). Cách viết như chang1.js */
 var IE=window.IE||[];
 IE.push(`C 4|Về đích|Band 6.5|Bài giảng học thuật, bài đọc dài, viết bài luận hoàn chỉnh và nói Part 3 sâu hơn. Kết thúc bằng một buổi tổng ôn.
+I Chặng 4: về đích band 6.5|Band 6.5 là mức nhiều trường đại học và học bổng yêu cầu. Em đã đi được 3 chặng, đừng nản!¶Điều mới:¶• Bài giảng học thuật (Listening Part 4) và bài đọc dài.¶• Task 1 dạng quy trình, Task 2 dạng vấn đề – giải pháp và thảo luận hai quan điểm.¶• Part 3: suy đoán, so sánh, nêu ý kiến có lý do.¶Mẹo: từ chặng này, mỗi tuần em thử bấm giờ một bài đọc (20 phút) và một bài viết (40 phút) để quen với áp lực thời gian.
 U Health and science|Sức khỏe và khoa học
 #N
 TIP Nghe bài giảng (Listening Part 4)|Part 4 là bài giảng học thuật, khó nhất, không có quãng nghỉ giữa chừng.¶Bài giảng có bố cục rõ: giới thiệu → các ý chính → kết luận. Câu hỏi đi theo đúng thứ tự đó.¶Khi lỡ một câu, bỏ qua ngay và nghe câu tiếp theo.
