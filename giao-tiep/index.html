@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiếng Anh giao tiếp 5 cấp độ</title>
+<meta name="theme-color" content="#a9d8c8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung/hoc.css">
+<style>:root{--acc:#a9d8c8;--acc2:#e6f5ef}</style>
+</head>
+<body>
+<div id="app"><p style="padding:20px">Đang mở…</p></div>
+<script src="cap1.js"></script>
+<script src="cap2.js"></script>
+<script src="cap3.js"></script>
+<script src="cap4.js"></script>
+<script src="cap5.js"></script>
+<script>
+/* Mỗi chủ đề học trong 2 buổi: buổi A học mẫu câu, buổi B luyện hội thoại và phản xạ. Mỗi tuần 3 buổi. */
+var LV=[],FEM=/^(Lan|Mai|Hoa|Linh|Anna|Emma|Kate|Sarah|Lisa|Amy|Jane|Ms|Mrs|Miss|Nga|Thu|Ha|Huong|Lucy|Sophie|Mia|Chloe|Rachel|Helen|Olivia|Grace|Laura|Nancy|Julia|Ngoc|Trang|Vy|Yen|Hanh|Phuong|Susan)\b/;
+(window.GT||[]).forEach(function(txt){var L=null,T=null,M=null;
+ txt.split('\n').forEach(function(line){var c=line.slice(0,2),p=line.slice(2).split('|');
+  if(c=='L '){L={n:+p[0],h:p[1],sub:p[2],T:[]};LV.push(L)}
+  else if(c=='T '){T={en:p[0],vi:p[1],goal:p[2],M:[],D:[],Q:[]};L.T.push(T)}
+  else if(c=='M '){M={h:p[0],f:p[1],x:p[2],ex:[]};T.M.push(M)}
+  else if(c=='E ')M.ex.push([p[0],p[1]]);
+  else if(c=='D '){var sp=p[0];T.D.push([sp,p[1],p[2],FEM.test(sp)?'':'m'])}
+  else if(c=='Q ')T.Q.push({t:'sit',q:p[0],o:[p[1],p[2],p[3]],why:p[4],full:p[1],v:''});
+ })});
+/* Hai người trong một hội thoại luôn có hai giọng khác nhau */
+LV.forEach(function(L){L.T.forEach(function(T){var sp=[];T.D.forEach(function(d){if(sp.indexOf(d[0])<0)sp.push(d[0])});
+ if(sp.length==2){var v0=T.D.filter(function(d){return d[0]==sp[0]})[0][3];T.D.forEach(function(d){if(d[0]==sp[1])d[3]=v0==''?'m':''})}})});
+function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function plain(s){return s.replace(/\*/g,'')}
+function chunks(s){var w=plain(s).split(' '),o=[],i=0;while(i<w.length){var n=w.length-i<=3?w.length-i:(w.length-i==4?2:2+(i%2));o.push(w.slice(i,i+n).join(' '));i+=n}return o}
+var levels=[],no=0,pk=0;
+LV.forEach(function(L){
+ var X={h:'Cấp '+L.n+': '+L.h,sub:L.sub,lessons:[]};
+ L.T.forEach(function(T,ti){pk++;no++;var me=pk,EX=[];T.M.forEach(function(m){m.ex.forEach(function(e){EX.push(e)})});
+  var other=[];L.T.forEach(function(o){if(o!==T)o.D.forEach(function(d){other.push(d[1])})});
+  X.lessons.push({id:'a'+me,no:no,pk:me,pks:[me],time:'25 phút',title:T.en,sub:'Buổi A · Mẫu câu: '+T.vi,
+   items:function(){var o=[{t:'note',h:T.en+' – '+T.vi,p:'Mục tiêu: '+T.goal+' Buổi này em học 6 mẫu câu, nghe hiểu, sắp xếp câu và luyện nói.'}];
+    T.M.forEach(function(m,i){o.push({t:'learn',kind:'Mẫu câu '+(i+1)+' / 6',f:m.f,m:m.h,x:m.x,ex:m.ex});
+     if(i==2||i==5){mix(EX.slice(i==2?0:6,i==2?6:12)).slice(0,3).forEach(function(e){var w=mix(EX.filter(function(z){return z!==e})).slice(0,2).map(function(z){return z[1]});o.push({t:'listen',s:e[0],o:[e[1]].concat(w)})})}});
+    mix(EX).slice(0,3).forEach(function(e){o.push({t:'order',kind:'Sắp xếp thành câu đúng',c:chunks(e[0]),a:[plain(e[0])],vi:e[1],full:plain(e[0]),why:'Câu đúng: '+plain(e[0])})});
+    mix(EX).slice(0,3).forEach(function(e){o.push({t:'say',kind:'Luyện nói',s:e[0],vi:e[1]})});
+    return o}});
+  no++;
+  X.lessons.push({id:'b'+me,no:no,pk:me,pks:[me],time:'25 phút',title:T.en,sub:'Buổi B · Hội thoại và phản xạ',
+   items:function(){var o=[{t:'dlg',kind:'Hội thoại mẫu',h:T.en+' – '+T.vi,lines:T.D}];
+    T.Q.forEach(function(q){o.push(Object.assign({},q))});
+    [1,3,5].forEach(function(i){var d=T.D[i],pr=T.D[i-1];o.push({t:'choose',one:1,kind:'Chọn câu đáp lại',ctx:pr[0]+' nói: “'+pr[1]+'”',q:'Em là '+d[0]+'. Em đáp lại thế nào?',o:[d[1]].concat(mix(other).slice(0,2)),why:'Trong hội thoại mẫu, '+d[0]+' trả lời: “'+d[1]+'”',vi:d[2],full:d[1],v:d[3]})});
+    var key=function(x){return x.toLowerCase().replace(/[^a-z' ]/g,'').trim()},marks=[],seen={};EX.forEach(function(e){var m=e[0].match(/\*([^*]+)\*/);if(m&&!seen[key(m[1])]){seen[key(m[1])]=1;marks.push(m[1])}});
+    mix(EX.filter(function(e){var m=e[0].match(/\*([^*]+)\*/);return m&&plain(e[0]).replace(m[1],'').replace(/[^a-zA-Z]/g,'').length>=3})).slice(0,3).forEach(function(e){var m=e[0].match(/\*([^*]+)\*/)[1],q=e[0].replace('*'+m+'*','___').replace(/\*/g,''),w=mix(marks.filter(function(x){return key(x)!=key(m)})).slice(0,2);
+     o.push({t:'choose',one:1,kind:'Chọn cụm từ đúng',q:q,o:[m].concat(w),vi:e[1],why:'Mẫu câu đúng: '+plain(e[0]),full:plain(e[0])})});
+    var B=T.D.filter(function(d,i){return i%2==1});B.slice(0,4).forEach(function(d){o.push({t:'say',kind:'Nhập vai',p:'Em là '+d[0]+'. Hãy nói câu này:',s:d[1],vi:d[2],v:d[3]})});
+    return o}});
+ });
+ levels.push(X);
+});
+var k=0;levels.forEach(function(L){L.lessons.forEach(function(l){l.when='Tuần '+(Math.floor(k/3)+1)+' · Buổi '+(k%3+1);k++})});
+window.KHOA={key:'gt.v1',title:'Tiếng Anh giao tiếp',sub:'5 cấp độ từ cơ bản đến nâng cao. Mỗi chủ đề học trong 2 buổi, mỗi buổi khoảng 25 phút: buổi A học mẫu câu, buổi B luyện hội thoại và phản xạ. Mỗi tuần 3 buổi, '+k+' buổi trong khoảng '+Math.ceil(k/3)+' tuần.',
+ levels:levels,tips:['Học theo thứ tự cấp 1 đến cấp 5. Mỗi chủ đề: buổi A trước, buổi B sau.','Ở mỗi mẫu câu, phần <b style="color:#b4321f">tô đỏ</b> là khung câu phải nhớ, phần <b style="color:#0c5f6b">tô xanh</b> là chỗ em thay từ của mình.','Nghe mẫu rồi đọc to theo. Bấm “Bấm để nói” để máy nghe và chấm; bấm “Nghe lại giọng em” để tự so sánh.','Bấm “Dịch tiếng Việt” hoặc “Giải thích” khi cần. Có thể bật “Luôn hiện nghĩa tiếng Việt” ở đầu trang.','Mỗi ngày dùng lại ít nhất 3 mẫu câu vừa học khi nói chuyện thật hoặc tự nói một mình.','Trên máy tính: bấm phím 1–4 để chọn, Enter để tiếp tục.']};
+</script>
+<script src="../chung/hoc.js"></script>
+</body>
+</html>

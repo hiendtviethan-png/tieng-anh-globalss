@@ -106,6 +106,27 @@ textarea{min-height:140px;resize:vertical}
 dialog{border:0;border-radius:20px;padding:22px;max-width:360px;color:var(--sea)}dialog::backdrop{background:#07525c99}
 dialog .row{margin-top:16px}
 @media(prefers-reduced-motion:no-preference){.plane{animation:fly 9s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(46px,-10px)}}}
+.all{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:2px solid var(--sea);border-radius:14px;font-weight:600;color:var(--sea);text-decoration:none;margin-bottom:6px}.all:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* MAY TINH: man hinh rong */
+@media(min-width:900px){
+ body{font-size:19px}
+ .in{max-width:880px;padding:0 28px}
+ .scene{max-width:540px}
+ .units{grid-template-columns:1fr 1fr}
+ .ops:not(.fl):not(.tf){grid-template-columns:1fr 1fr}
+ .body{padding-top:28px}
+ dialog{max-width:440px}
+}
+@media(min-width:900px) and (hover:hover){
+ .ops{counter-reset:k}
+ .ops button{counter-increment:k;position:relative;padding-left:44px}
+ .ops.fl button,.ops.tf button{padding-left:12px}
+ .ops button::before{content:counter(k);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:6px;border:1.5px solid currentColor;opacity:.45;font-size:14px;line-height:22px;text-align:center;font-weight:700}
+ .ops.fl button::before,.ops.tf button::before{top:10px;transform:none}
+ .kb{display:block!important}
+}
+.kb{display:none;font-size:14px;color:var(--mut);text-align:center;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -197,7 +218,7 @@ var clock=null,last=0;
 function nextSes(){for(var u=1;u<=UN.length;u++)for(var s=1;s<=3;s++)if(!st.done[u+'.'+s])return[u,s];return null}
 function label(c){return c.s=='R'?'phần ôn':'Unit '+c.u+', buổi '+c.s}
 function home(){hush();stopMic();clearInterval(clock);var n=nextSes(),d=due().length,k=Object.keys(st.done).length,live=queueOK();
- app.innerHTML='<header class="hero"><div class="in"><h1>Tiếng Anh 3</h1><p>'+(st.name?'Chào '+esc(st.name)+'! ':'')+(k?'Em đã học '+k+'/60 buổi.':'20 Unit, mỗi Unit 3 buổi, mỗi buổi khoảng 30 phút. Mỗi tuần học 2 buổi nhé.')+'</p></div>'+scene()+'</header><main class="in home">'+
+ app.innerHTML='<header class="hero"><div class="in"><a class="all" href="../index.html">← Tất cả các lớp</a><h1>Tiếng Anh 3</h1><p>'+(st.name?'Chào '+esc(st.name)+'! ':'')+(k?'Em đã học '+k+'/60 buổi.':'20 Unit, mỗi Unit 3 buổi, mỗi buổi khoảng 30 phút. Mỗi tuần học 2 buổi nhé.')+'</p></div>'+scene()+'</header><main class="in home">'+
  (saveOK?'':'<p class="note">Máy đang không lưu được kết quả. Em hãy tắt chế độ ẩn danh rồi mở lại.</p>')+
  (live?'<button class="main" id="go">Học tiếp '+label(st.cur)+'</button>':n?'<button class="main" id="go">Học Unit '+n[0]+', buổi '+n[1]+'</button>':'<p class="note">Em đã học hết 20 Unit. Giỏi quá! Quay lại để ôn nhé.</p>')+
  (d?'<button id="rv">Ôn nhanh '+Math.min(d,10)+' câu đến hạn</button>':'')+
@@ -297,7 +318,7 @@ write:function(it,e,b){b.innerHTML='<p class="q">'+it.q+'</p>'+pic(it)+'<div cla
  var t=$('#wt'),gave=0;
  function look(){var v=t.value.trim().replace(/[’‘]/g,"'"),S=v.match(/[^.!?]+[.!?]+/g)||[],rest=v.replace(/[^.!?]+[.!?]+/g,'').trim();
   var c=[['Đủ '+it.n+' câu',S.length>=it.n],['Mỗi câu bắt đầu bằng chữ hoa',!!v&&S.concat(rest||[]).every(function(x){return/^\s*["“]?[A-Z]/.test(x)})],['Câu nào cũng có dấu kết thúc',!!v&&!rest],[it.need,new RegExp(it.re).test(v)]];
-  var er=[];if(/(^|\s)i('|\s)/.test(v))er.push('Chữ “I” (tớ) luôn viết hoa.');if(/\b(he|she|it) (are|am)\b/i.test(v))er.push('“he”, “she”, “it” đi với “is”.');if(/\b(he|she) have\b/i.test(v))er.push('“he”, “she” đi với “has”.');if(/\bI (has|is|are)\b/.test(v))er.push('“I” đi với “am” hoặc “have”.');if(/\b(they|we|you) (is|am|has)\b/i.test(v))er.push('“they”, “we”, “you” đi với “are” hoặc “have”.');if(/\ba (ear|eye|eraser|elephant|egg|apple|orange)\b/i.test(v))er.push('Trước ear, eye, eraser, elephant dùng “an”.');if(/\b(two|three|four|five|six|seven|eight|nine|ten) (year|dog|cat|rabbit|bird|parrot|book|pen|pencil|doll|car|window|chair|brother|sister)\b/i.test(v))er.push('Từ hai trở lên, tên đồ vật hoặc con vật thêm “s”.');
+  var er=[];if(/(^|\s)i('|\s)/.test(v))er.push('Chữ “I” (tớ) luôn viết hoa.');if(/\b(he|she|it) (are|am)\b/i.test(v))er.push('“he”, “she”, “it” đi với “is”.');if(/\b(he|she) have\b/i.test(v))er.push('“he”, “she” đi với “has”.');if(/\bI (has|is|are)\b/.test(v.replace(/\band I\b/g,"and me")))er.push('“I” đi với “am” hoặc “have”.');if(/\b(they|we|you) (is|am|has)\b/i.test(v))er.push('“they”, “we”, “you” đi với “are” hoặc “have”.');if(/\ba (ear|eye|eraser|elephant|egg|apple|orange)\b/i.test(v))er.push('Trước ear, eye, eraser, elephant dùng “an”.');if(/\b(two|three|four|five|six|seven|eight|nine|ten) (year|dog|cat|rabbit|bird|parrot|book|pen|pencil|doll|car|window|chair|brother|sister)\b/i.test(v))er.push('Từ hai trở lên, tên đồ vật hoặc con vật thêm “s”.');
   return{c:c,er:er,ok:c.every(function(x){return x[1]})&&!er.length}}
  function r(){var a=look();$('#ck').innerHTML=a.c.map(function(x){return'<li class="'+(x[1]?'y':'')+'">'+x[0]+'</li>'}).join('')}
  t.oninput=function(){st.draft[it.id]=t.value;save();r()};
@@ -347,5 +368,10 @@ function results(){hush();var sk=Object.keys(KN).filter(function(k){return st.sk
  $('#del').onclick=function(){ask('Xóa hết kết quả?','Điểm và bài viết trên máy này sẽ mất, không lấy lại được.','Xóa','Giữ lại',function(){st={name:'',done:{},rev:{},sk:{},wr:[],cur:null,draft:{}};save();home()})};scrollTo(0,0)}
 home();
 </script>
-</body>
+<script>/* MAY TINH: phim tat. So 1-9 chon dap an, Enter bam nut chinh */
+document.addEventListener('keydown',function(k){var t=k.target,tg=t&&t.tagName;if(k.ctrlKey||k.altKey||k.metaKey)return;
+ if(tg=='INPUT'||tg=='TEXTAREA'||tg=='SELECT'||(t&&t.isContentEditable))return;
+ if(/^[1-9]$/.test(k.key)){var B=document.querySelectorAll('.ops button');var x=B[+k.key-1];if(x&&!x.disabled){k.preventDefault();x.click()}return}
+ if(k.key=='Enter'&&tg!='BUTTON'&&tg!='A'){var c=document.querySelector('#c');if(c&&!c.disabled&&c.offsetParent){k.preventDefault();c.click()}}});
+</script></body>
 </html>
