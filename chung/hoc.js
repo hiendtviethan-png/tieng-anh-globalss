@@ -28,14 +28,14 @@ function fm(f){
  return out.join(' ');
 }
 /* sửa ký tự gõ nhầm trong It's, I'm, don't; giống chung/tieu-hoc.js */
-var DP=/[\u2018-\u201b\u2032\u2035\u00b4\u0060\u02b9-\u02cb\u02ee\u05f3\ua78b\ua78c\uff07\u02bc]/g,LI=/(^|[^\w'])(?:[lL|](?=[bcdfghjkmnpqrstvwxz'](?!\.)|ll\b|[^\w'|]|$)|1(?=t'?s?\b|'(?:m|ll|ve|d)\b|(?:m|ve|ll) [a-z]))/g;
-function sua(s){return s.replace(DP,"'").replace(/'{2,}/g,"'").replace(LI,'$1I').replace(/([a-z])[,;"“”]\s?(s|re|ll|ve|m|t|d)(?![\w'])/gi,"$1'$2").replace(/([a-z])\.(s|re|ll|ve)(?![\w'])/g,"$1'$2")
- .replace(/\b(it|he|she|that|what|where|who|there|let|how|name) s(?![\w'])/gi,"$1's").replace(/\b(they|we|you) re(?![\w'])/gi,"$1're").replace(/\b(i|you|he|she|it|we|they) (ll|ve)(?![\w'])/gi,"$1'$2").replace(/\bi m(?![\w'])/gi,"I'm").replace(/\b(do|does|did|is|are|was|were|could|should|would|has|have|had|must|need|might)n t(?![\w'])/gi,"$1n't").replace(/\b(can|won) t(?![\w'])/gi,"$1't")}
+var DP=/[\u2018-\u201b\u2032\u2035\u00b4\u0060\u02b9-\u02cb\u02ee\u05f3\ua78b\ua78c\uff07\u02bc\u055a\u07f4]/g,LI=/(^|[^\w'])(?:[lL|](?=[bcdfghjkmnpqrstvwxz'](?!\.)|ll\b|T\b|[^\w'|]|$)|1(?=t'?s?\b|'(?:m|ll|ve|d)\b|(?:m|ve|ll) [a-z]))/g;
+function sua(s){return s.replace(DP,"'").replace(/'{2,}/g,"'").replace(LI,'$1I').replace(/([a-z])\s?(?:[^\w\s'.\-–—]|_)\s?(s|re|ll|ve|m|t|d)(?![\w'])/gi,"$1'$2").replace(/\b(i)[.\-–](m|d|ll|ve)(?![\w'.])/gi,"$1'$2").replace(/\b(it|he|she|that|what|where|who|there|let|how|name|they|we|you)[.\-–](s|re|ll|ve|d)(?![\w'.])/gi,"$1'$2").replace(/n[.\-–]t(?![\w'])/gi,"n't").replace(/\b(do|does|did|is|are|was|were|could|should|would|has|have|had|must|need|might|ca|wo)'nt\b/gi,"$1n't").replace(/\bi'am\b/gi,'I am').replace(/([a-z])\.(s|re|ll|ve)(?![\w'])/g,"$1'$2")
+ .replace(/\b(it|he|she|that|what|where|who|there|let|how|name) s(?![\w'])/gi,"$1's").replace(/\b(they|we|you) re(?![\w'])/gi,"$1're").replace(/\b(i|you|he|she|it|we|they) (ll|ve|d)(?![\w'])/gi,"$1'$2").replace(/\bi m(?![\w'])/gi,"I'm").replace(/\b(do|does|did|is|are|was|were|could|should|would|has|have|had|must|need|might)n t(?![\w'])/gi,"$1n't").replace(/\b(can|won) t(?![\w'])/gi,"$1't")}
 /* chuẩn hóa câu trả lời */
 function norm(s){
  s=sua(String(s)).toLowerCase().replace(/\*/g,'');
  s=s.replace(/\bcan't\b/g,'cannot').replace(/\bcan not\b/g,'cannot').replace(/\bwon't\b/g,'will not').replace(/\bshan't\b/g,'shall not').replace(/n't\b/g,' not')
-  .replace(/\bi'm\b/g,'i am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will').replace(/\bit's\b/g,'it is').replace(/\bthat's\b/g,'that is').replace(/\bthere's\b/g,'there is').replace(/\bwhat's\b/g,'what is');
+  .replace(/\bi'm\b/g,'i am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will').replace(/\bit's\b/g,'it is').replace(/\bthat's\b/g,'that is').replace(/\bthere's\b/g,'there is').replace(/\b(what|he|she|where|who|how|when|here|name)'s\b/g,'$1 is').replace(/\blet's\b/g,'let us').replace(/'d better\b/g,' had better').replace(/'d\b/g,' would');
  return s.replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
 }
 function tho(s){return sua(plain(s)).toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,' ').trim()}

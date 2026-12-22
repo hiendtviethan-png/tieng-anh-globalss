@@ -135,7 +135,7 @@ dialog .row{margin-top:16px}
 <body>
 <div id="app"><div class="hero"><div class="in"><h1>Tiếng Anh 3</h1><p>Đang mở bài học…</p></div></div></div>
 <dialog id="dlg"><h2 id="dlgT"></h2><p id="dlgP"></p><div class="row"><button id="dlgY" class="rec"></button><button id="dlgN"></button></div></dialog>
-<script src="../chung/tieu-hoc.js?v=3"></script>
+<script src="../chung/tieu-hoc.js?v=4"></script>
 <script src="noi-dung-1.js?v=2"></script>
 <script src="noi-dung-2.js"></script>
 <script src="dung-bai.js"></script>
@@ -201,7 +201,9 @@ function norm(s){s=' '+s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;
  s=s.replace(/vietnam/g,'viet nam').replace(/\bi'?m\b/g,'i am').replace(/\b(he|she|it|where|what|who|that|name|there|how)'s\b/g,'$1 is').replace(/\b(you|they|we)'re\b/g,'$1 are').replace(/\bwheres\b/g,'where is').replace(/\bshes\b/g,'she is').replace(/\bhes\b/g,'he is').replace(/\b(i|you|he|she|we|they)'d\b/g,'$1 would').replace(/\bcan'?t\b/g,'can not').replace(/\bcannot\b/g,'can not').replace(/n't\b/g,' not').replace(/\bcolor/g,'colour').replace(/\bt\.?v\b/g,'tv').replace(/\b\d+\b/g,function(d){return NUM[d]||d});
  return s.replace(/'/g,'').replace(/\s+/g,' ').trim()}
 var NAMES=/^(hoa|tom|emma|jack|yuki|huy|lan|coco|mai|anna)$/;
-function cmp(target,heard){var h=norm(heard).split(' '),p=0,ok=0,n=0;var w=norm(target).split(' ').map(function(x){var j=h.indexOf(x,p),nm=NAMES.test(x);if(j>=0&&j-p<5)p=j+1;else j=-1;if(!nm){n++;if(j>=0)ok++}return[x,j>=0||nm]});return{w:w,p:n?ok/n:1}}
+/* so lời nói: viết tắt và viết đủ là một (I'll = I will, let's = let us) */
+function noi2(s){return norm(String(s).replace(/[’‘`]/g,"'").replace(/\bwon't\b/gi,'will not').replace(/'ll\b/gi,' will').replace(/'ve\b/gi,' have').replace(/'re\b/gi,' are').replace(/\blet's\b/gi,'let us').replace(/\b(here|when)'s\b/gi,'$1 is'))}
+function cmp(target,heard){var h=noi2(heard).split(' '),p=0,ok=0,n=0;var w=noi2(target).split(' ').map(function(x){var j=h.indexOf(x,p),nm=NAMES.test(x);if(j>=0&&j-p<5)p=j+1;else j=-1;if(!nm){n++;if(j>=0)ok++}return[x,j>=0||nm]});return{w:w,p:n?ok/n:1}}
 
 /* --- lịch ôn: 1, 3, 7, 21 ngày --- */
 var GAP=[1,3,7,21];
