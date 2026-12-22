@@ -51,7 +51,7 @@ footer{color:var(--mut);font-size:15px;padding-bottom:30px}
 @media(prefers-reduced-motion:no-preference){.plane{animation:fly 9s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(46px,-10px)}}}
 
 /* MAY TINH */
-@media(min-width:900px){body{font-size:19px}.in{max-width:1000px;padding:0 28px}.scene{max-width:560px}.cards{grid-template-columns:repeat(3,1fr)}.cards.ext{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){body{font-size:19px}.in{max-width:1000px;padding:0 28px}.scene{max-width:560px}.cards{grid-template-columns:repeat(3,1fr)}.cards.ext{grid-template-columns:repeat(2,1fr)}.cards.ext>:last-child:nth-child(odd){grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -99,11 +99,11 @@ LV.forEach(function(L){h+='<section class="lv"><h2>'+L.t+'<span>'+L.s+'</span></
 var EXT=[{k:'gt.v1',href:'giao-tiep/index.html',ic:'💬',c:'#a9d8c8',t:'Tiếng Anh giao tiếp',d:'5 cấp độ từ cơ bản đến nâng cao · 40 chủ đề · 240 mẫu câu',tot:80,w:'Mỗi tuần 3 buổi, mỗi buổi 25 phút'},
  {k:'np.v1',href:'ngu-phap/index.html',ic:'✍️',c:'#f4b3c2',t:'84 cấu trúc ngữ pháp',d:'Công thức, ý nghĩa, ví dụ và 10 câu bài tập cho mỗi cấu trúc',tot:48,w:'Mỗi tuần 3 buổi, mỗi buổi 20–25 phút'},
  {k:'ie.v1',href:'ielts/index.html',ic:'🎯',c:'#c9b8f0',t:'IELTS từng bước',d:'6 chặng từ band 4.0 đến 7.5+ · Nghe, Đọc, Viết, Nói theo dạng đề thi thật · có hướng dẫn tự học và bài kiểm tra xếp chặng',tot:78,w:'Mỗi tuần 3 buổi, mỗi buổi 25 phút · khoảng 26 tuần'},
- {k:'dn.v1',href:'doc-nghe/index.html',ic:'🌏',c:'#a8d8ea',t:'Đọc – Nghe hiểu xã hội',d:'4 cấp từ band 4.5 đến 7.5+ · 16 vấn đề thật: môi trường, sức khỏe, công nghệ, kinh tế · tập giải quyết vấn đề theo 4 bước',tot:36,w:'Mỗi tuần 2 buổi, mỗi buổi 25 phút · khoảng 18 tuần'}];
+ {k:'dn.v1',href:'doc-nghe/index.html',ic:'🌏',c:'#a8d8ea',t:'Đọc – Nghe hiểu xã hội',d:'4 cấp từ band 4.5 đến 7.5+ · 16 vấn đề thật: môi trường, sức khỏe, công nghệ, kinh tế · tập giải quyết vấn đề theo 4 bước',tot:36,w:'Mỗi tuần 2 buổi, mỗi buổi 25 phút · khoảng 18 tuần'},{k:'dt.v1',href:'de-thi/index.html',ic:'📝',c:'#f7d58b',t:'5 đề thi thử IELTS',d:'Đủ Nghe, Đọc, Viết, Nói như thi trên máy tính · chấm band · lời giải chi tiết từng câu bằng tiếng Việt',tot:20,u:'bài thi',w:'Mỗi đề 4 bài, khoảng 2 giờ 45 phút'}];
 h+='<section class="lv"><h2>Học thêm<span>Dành cho học sinh từ lớp 6 trở lên và người lớn muốn học thêm</span></h2><div class="cards ext">';
 EXT.forEach(function(x){var p=prog(x.k),d=Math.min(p.d,x.tot),pc=Math.round(d*100/x.tot);if(p.name&&!name)name=p.name;
- h+='<a class="g on" href="'+x.href+'"><span class="no" style="background:'+x.c+';font-size:38px" aria-hidden="true">'+x.ic+'</span><span class="tx"><b>'+x.t+'</b><em>'+x.d+'</em><em>'+x.w+' · '+x.tot+' buổi</em>'+
-  (d?'<span class="go"><strong style="color:var(--ok)">Đã học '+d+'/'+x.tot+' buổi</strong><strong>Học tiếp →</strong></span><span class="bar"><u style="width:'+pc+'%"></u></span>':'<span class="go"><em></em><strong>Bắt đầu học →</strong></span>')+'</span></a>'});
+ h+='<a class="g on" href="'+x.href+'"><span class="no" style="background:'+x.c+';font-size:38px" aria-hidden="true">'+x.ic+'</span><span class="tx"><b>'+x.t+'</b><em>'+x.d+'</em><em>'+x.w+' · '+x.tot+' '+(x.u||'buổi')+'</em>'+
+  (d?'<span class="go"><strong style="color:var(--ok)">Đã học '+d+'/'+x.tot+' '+(x.u||'buổi')+'</strong><strong>Học tiếp →</strong></span><span class="bar"><u style="width:'+pc+'%"></u></span>':'<span class="go"><em></em><strong>Bắt đầu học →</strong></span>')+'</span></a>'});
 h+='</div></section>';
 h+='<section class="how"><h2>Cách tự học hiệu quả</h2><ul><li>Học đều đặn theo lịch: tiểu học 2 buổi, THCS 3 buổi, THPT 4 buổi mỗi tuần.</li><li>Mỗi buổi khoảng 30 phút, có đủ nghe, nói, đọc, viết.</li><li>Đeo tai nghe, nghe trước rồi nói to theo. Không ngại sai.</li><li>Phần ôn bài cũ tự quay lại sau 1, 3, 7 và 21 ngày, em làm hết nhé.</li><li>Học được cả trên điện thoại và máy tính. Trên máy tính, em bấm phím 1, 2, 3, 4 để chọn đáp án và phím Enter để sang câu tiếp. Phần nói dùng micro của máy; máy không có micro thì em nói to rồi tự đánh giá.</li><li>Học xong, em gửi bảng kết quả cho thầy cô.</li></ul></section>';
 document.getElementById('m').innerHTML=h;
