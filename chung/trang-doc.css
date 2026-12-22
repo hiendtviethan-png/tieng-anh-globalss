@@ -37,6 +37,16 @@
 .td.full.doi .td-to{max-width:1240px}
 .td.full.doi .td-kh:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid #dcd8cb}
 .td.full .td-cu{width:100%;max-width:760px;margin:0 auto}.td.full.doi .td-cu{max-width:1240px}
+.td-hd{background:#fff8dd;border:2px solid #f0d983;border-radius:12px;padding:6px 6px 6px 12px;font-size:16px;line-height:1.35}
+.td-hd p{margin:0}.td-hd>p{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.td-hd button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:2px 10px;border-radius:10px;border:2px solid #e6c34a;background:#fff;color:#07525c;cursor:pointer;white-space:nowrap;flex:none}
+.td-hd [data-hb]{display:grid;gap:8px;padding:6px 6px 6px 0}
+.td-hd ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.td-hd .td-w{cursor:default;padding:0 3px;margin:0 2px;font-family:Georgia,"Noto Serif",serif}
+.td-hd .chinh{background:#07525c;border-color:#07525c;color:#fff;justify-self:start;padding:2px 18px}
+.td.full .td-hd{display:none}
+.td-bao{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;width:max-content;max-width:calc(100vw - 24px);background:#17603a;color:#fff;border-radius:12px;padding:10px 16px;font:600 16px/1.35 "Baloo 2",system-ui,sans-serif;box-shadow:0 8px 24px #0004}
+.td-bao a{color:#fff;font-weight:800;white-space:nowrap}
 /* bảng tra từ */
 .td-tra{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;color:#07525c;border-top:3px solid #07525c;border-radius:18px 18px 0 0;box-shadow:0 -10px 34px #07525c40;padding:14px 18px calc(14px + env(safe-area-inset-bottom));max-height:72vh;overflow:auto;display:grid;gap:9px;font:500 17px/1.4 "Baloo 2",system-ui,sans-serif}
 .td-tra h3{margin:0;font-size:25px;line-height:1.15;overflow-wrap:anywhere}
@@ -54,4 +64,4 @@
 .td-tra .dv{background:#eef7f1;border-radius:10px;padding:8px 12px;font-size:16px}
 @media(min-width:760px){.td-tra{left:auto;right:20px;bottom:20px;width:400px;border:3px solid #07525c;border-radius:18px}}
 @media(max-width:480px){.td-to{padding:12px 14px 6px}.td-cu button,.td-cu a{padding:4px 9px;font-size:15px}.td-ch button{padding:4px 10px}}
-@media print{.td-cu,.td-chan,.td-nhac{display:none}.td-kh,.td-cot{height:auto!important;overflow:visible;columns:auto!important;transform:none!important}}
+@media print{.td-hd,.td-bao,.td-cu,.td-chan,.td-nhac{display:none}.td-kh,.td-cot{height:auto!important;overflow:visible;columns:auto!important;transform:none!important}}
