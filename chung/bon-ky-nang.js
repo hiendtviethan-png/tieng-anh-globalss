@@ -53,18 +53,16 @@ xep:function(it,e,b){var D=it.d,n=D.length,sh=mix(D.map(function(x,i){return i})
  o('#nv').hidden=!noVoice;o('#nvb').hidden=true;o('#pl').onclick=function(){speak(D)};
  function r(){app.querySelectorAll('.xep button').forEach(function(x){var k=out.indexOf(+x.dataset.i);x.classList.toggle('sel',k>=0);x.querySelector('i').textContent=k>=0?k+1:''});foot('<button class="main" id="c" '+(out.length<n?'disabled':'')+'>'+(out.length<n?'Còn '+(n-out.length)+' câu':'Kiểm tra')+'</button>');o('#c').onclick=ktra}
  function ktra(){var ok=out.every(function(x,i){return x==i});lan++;if(lan==1)score(it,e,ok);
-  if(!ok&&lan==1&&e.s!=4){KHEN.lien=0;var h=KHEN.lay('sua'),d=0;while(out[d]==d)d++;out=out.slice(0,d);r();foot(KHEN.html(h)+'<p style="margin:0">'+(d?'Em đúng '+d+' câu đầu. ':'')+'Nghe lại rồi xếp tiếp từ câu số '+(d+1)+' nhé.</p>','bad');return}
   app.querySelectorAll('.xep button').forEach(function(x){x.disabled=true;var i=+x.dataset.i;x.classList.add(out[i]==i?'y':'n');x.querySelector('i').textContent=i+1});
   if(ok)verdict(true,{why:'Em đã theo được cả hội thoại.'},'','',lan);else xong(false,it,'Thứ tự đúng là các số vừa hiện bên cạnh mỗi câu. Em nghe lại và nhìn theo nhé.',lan)}
  on('.xep button',function(x){var i=+x.dataset.i,k=out.indexOf(i);if(k>=0)out.splice(k,1);else out.push(i);r()});r()},
-nghechep:function(it,e,b){var W=it.say.split(' '),C=it.cho,lan=0;
+nghechep:function(it,e,b){var W=it.say.split(' '),C=it.cho,lan=0,nhacgo=0;
  b.innerHTML='<p class="q">Nghe và điền '+C.length+' từ còn thiếu</p>'+sndBtn()+NV+'<p class="pd" lang="en">'+W.map(function(w,i){var k=C.indexOf(i);if(k<0)return esc(w);var d=w.match(/[.,!?;:]*$/)[0];return'<input type="text" data-k="'+k+'" aria-label="Từ còn thiếu thứ '+(k+1)+'" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" lang="en">'+d}).join(' ')+'</p>';
  bindSnd([it.say]);o('#nv').hidden=!noVoice;o('#nvb').onclick=function(){o('#nv').textContent=it.say};speak(it.say);
  var I=app.querySelectorAll('[data-k]'),A=C.map(function(i){return W[i].replace(/[.,!?;:]+$/,'')});foot('<button class="main" id="c">Kiểm tra</button>');
  function go(){var trong=Array.prototype.filter.call(I,function(x){return!x.value.trim()});if(trong.length){trong[0].focus();return}
-  var tel=Array.prototype.some.call(I,function(x,k){var r=CHAM.go({a:[A[k]],q:''},x.value);return!r.ok&&r.go});if(tel){foot('<p>'+CHAM.GO+'</p><button class="main" id="c">Kiểm tra lại</button>');o('#c').onclick=go;return}
+  var tel=Array.prototype.some.call(I,function(x,k){var r=CHAM.go({a:[A[k]],q:''},x.value);return!r.ok&&r.go});if(tel&&!nhacgo){nhacgo=1;foot('<p>'+CHAM.GO+'</p><button class="main" id="c">Kiểm tra lại</button><button id="xem" style="width:100%;margin-top:8px">Xem đáp án</button>');o('#c').onclick=o('#xem').onclick=go;return}
   var g=0;I.forEach(function(x,k){var ok=CHAM.go({a:[A[k]],q:''},x.value).ok;x.classList.toggle('y',ok);x.classList.toggle('n',!ok);if(ok){g++;x.disabled=true}});var ok=g==I.length;lan++;if(lan==1)score(it,e,ok);
-  if(!ok&&lan==1&&e.s!=4){KHEN.lien=0;var h=KHEN.lay('sua');foot(KHEN.html(h)+'<p>Đúng '+g+'/'+I.length+' từ. Em nghe chậm rồi sửa ô màu đỏ nhé.</p><button class="main" id="c">Kiểm tra lại</button>','bad');o('#c').onclick=go;speak(it.say,true);return}
   I.forEach(function(x){x.disabled=true});if(ok)verdict(true,{why:''},'','',lan);else xong(false,it,'Câu đầy đủ: <b>'+to(it.say,A)+'</b>',lan)}
  o('#c').onclick=go;I.forEach(function(x,k){x.onkeydown=function(z){if(z.key=='Enter'&&!z.isComposing){z.preventDefault();if(k<I.length-1&&!I[k+1].disabled)I[k+1].focus();else go()}}})},
 ghichu:function(it,e,b){var A=[],N=it.n,S=sents(it.s).map(function(s){return[it.gi,s]});

@@ -76,7 +76,11 @@ function say(x,cb){var my=++tok,d=0;function f(){if(d||my!=tok)return;d=1;cb&&cb
  else if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(plain(x.s));u.lang='en-GB';u.rate=.95*rate;u.onend=u.onerror=f;speechSynthesis.speak(u)}else setTimeout(f,500)}
 function hush(){tok++;au.pause();window.speechSynthesis&&speechSynthesis.cancel()}
 /* ===== vẽ câu hỏi ===== */
-function norm(s){return String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[,£$%"“”.]/g,'').replace(/[-–\/]/g,' ').replace(/\s+/g,' ').trim()}
+/* sửa ký tự gõ nhầm trong It's, I'm, don't; giống chung/tieu-hoc.js */
+var DP=/[\u2018-\u201b\u2032\u2035\u00b4\u0060\u02b9-\u02cb\u02ee\u05f3\ua78b\ua78c\uff07\u02bc]/g,LI=/(^|[^\w'])(?:[lL|](?=[bcdfghjkmnpqrstvwxz'](?!\.)|ll\b|[^\w'|]|$)|1(?=t'?s?\b|'(?:m|ll|ve|d)\b|(?:m|ve|ll) [a-z]))/g;
+function sua(s){return s.replace(DP,"'").replace(/'{2,}/g,"'").replace(LI,'$1I').replace(/([a-z])[,;"“”]\s?(s|re|ll|ve|m|t|d)(?![\w'])/gi,"$1'$2").replace(/([a-z])\.(s|re|ll|ve)(?![\w'])/g,"$1'$2")
+ .replace(/\b(it|he|she|that|what|where|who|there|let|how|name) s(?![\w'])/gi,"$1's").replace(/\b(they|we|you) re(?![\w'])/gi,"$1're").replace(/\b(i|you|he|she|it|we|they) (ll|ve)(?![\w'])/gi,"$1'$2").replace(/\bi m(?![\w'])/gi,"I'm").replace(/\b(do|does|did|is|are|was|were|could|should|would|has|have|had|must|need|might)n t(?![\w'])/gi,"$1n't").replace(/\b(can|won) t(?![\w'])/gi,"$1't")}
+function norm(s){return sua(String(s||'')).toLowerCase().replace(/[,£$%"“”.]/g,'').replace(/[-–\/]/g,' ').replace(/\s+/g,' ').trim()}
 function okq(P,n,u){var a=P.ans[n];if(!u)return false;if(a.k=='gap')return a.a.some(function(x){return norm(x)==norm(u)});
  if(a.k=='two')return a.g.x.some(function(q){return q.n.indexOf(n)>=0&&q.n.some(function(m){return P.ans[m].a[0]==u})});return a.a[0]==u}
 function qhtml(P,U,rev){return P.g.map(function(g){

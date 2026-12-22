@@ -220,12 +220,12 @@ T Viết 3 câu để chơi trò “Làm theo lời tớ”.|3|Touch your /Open 
 `U My hobbies|Sở thích của tớ
 W singing|🎤|hát|It's singing.|Đó là ca hát.
 W dancing|💃|nhảy múa|It's dancing.|Đó là nhảy múa.
-W drawing|✏️|vẽ (bằng bút chì)|It's drawing.|Đó là vẽ.
+W drawing|✏️|vẽ (bằng bút chì)|It's drawing.|Đó là vẽ tranh.
 W swimming|🏊|bơi|It's swimming.|Đó là bơi lội.
 P Hỏi về sở thích|What's *your hobby*?;;*It's* + từ có đuôi *-ing*.|hobby là sở thích. Nhớ thêm -ing: sing, singing. Riêng swim thành swimming, có hai chữ m.
 Q What's your hobby?|Sở thích của bạn là gì?|It's swimming.|Đó là bơi lội.
 Q What's your hobby, Emma?|Sở thích của bạn là gì, Emma?|It's singing.|Đó là ca hát.
-Q Hi, Jack. What's your hobby?|Chào Jack. Sở thích của bạn là gì?|It's drawing.|Đó là vẽ.
+Q Hi, Jack. What's your hobby?|Chào Jack. Sở thích của bạn là gì?|It's drawing.|Đó là vẽ tranh.
 G What's your ___?|hobby|fine|eight|“hobby” là “sở thích”.
 G It's ___.|singing|sing|sings|Sau “It's” dùng từ có đuôi -ing.
 G What's your hobby?|It's dancing.|I'm eight.|It's a nose.|Câu hỏi hỏi sở thích.
@@ -234,7 +234,7 @@ G ___ your hobby?|What's|How|Who|Hỏi “là gì” dùng “What's”.
 A What's your hobby?|Sở thích của bạn là gì?|It's … (singing, drawing, …)|\\w+ing
 A What's your name? What's your hobby?|Bạn tên là gì? Sở thích của bạn là gì?|My name's … My hobby is …|\\w+ing
 D Hoa|What's your hobby, Jack?|Sở thích của bạn là gì, Jack?
-D Jack|It's drawing. What's your hobby?|Đó là vẽ. Sở thích của bạn là gì?
+D Jack|It's drawing. What's your hobby?|Đó là vẽ tranh. Sở thích của bạn là gì?
 D Hoa|It's singing.|Đó là ca hát.
 D Jack|Great! I like singing, too.|Tuyệt! Tớ cũng thích hát.
 DQ Sở thích của Hoa là gì?|Ca hát|Vẽ|Bơi lội|Hoa nói “It's singing.”

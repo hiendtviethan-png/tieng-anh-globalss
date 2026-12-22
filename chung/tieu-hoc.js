@@ -3,7 +3,11 @@ var CHAM=(function(){
 var N1='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),N10='_ _ twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
 function so(n){n=+n;if(n<20)return N1[n];if(n<100)return N10[n/10|0]+(n%10?' '+N1[n%10]:'');if(n<1000)return N1[n/100|0]+' hundred'+(n%100?' '+so(n%100):'');if(n<1e6)return so(n/1000|0)+' thousand'+(n%1000?' '+so(n%1000):'');return''+n}
 /* bỏ dấu tiếng Việt, ký tự ẩn, các kiểu dấu ' của từng bàn phím, và khoảng trắng quanh dấu ' */
-function sach(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[\u200b-\u200d\u2060\ufeff]/g,'').replace(/[’‘`´ʼʹ′＇]/g,"'").replace(/[“”]/g,'"').replace(/\u00a0/g,' ')
+/* các ký tự em hay gõ nhầm khi viết It's, I'm, don't: mọi kiểu dấu ’, dấu phẩy hoặc cách trống thay cho ’, và chữ l, số 1, dấu | thay cho chữ I hoa (nhìn giống hệt nhau) */
+var DP=/[\u2018-\u201b\u2032\u2035\u00b4\u0060\u02b9-\u02cb\u02ee\u05f3\ua78b\ua78c\uff07\u02bc]/g,LI=/(^|[^\w'])(?:[lL|](?=[bcdfghjkmnpqrstvwxz'](?!\.)|ll\b|[^\w'|]|$)|1(?=t'?s?\b|'(?:m|ll|ve|d)\b|(?:m|ve|ll) [a-z]))/g;
+function sua(s){return s.replace(DP,"'").replace(/'{2,}/g,"'").replace(LI,'$1I').replace(/([a-z])[,;"“”]\s?(s|re|ll|ve|m|t|d)(?![\w'])/gi,"$1'$2").replace(/([a-z])\.(s|re|ll|ve)(?![\w'])/g,"$1'$2")
+ .replace(/\b(it|he|she|that|what|where|who|there|let|how|name) s(?![\w'])/gi,"$1's").replace(/\b(they|we|you) re(?![\w'])/gi,"$1're").replace(/\b(i|you|he|she|it|we|they) (ll|ve)(?![\w'])/gi,"$1'$2").replace(/\bi m(?![\w'])/gi,"I'm").replace(/\b(do|does|did|is|are|was|were|could|should|would|has|have|had|must|need|might)n t(?![\w'])/gi,"$1n't").replace(/\b(can|won) t(?![\w'])/gi,"$1't")}
+function sach(s){return sua(String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[\u200b-\u200d\u2060\ufeff]/g,'').replace(/\u00a0/g,' ')).replace(/[“”]/g,'"')
  .replace(/(\w)\s+'\s*(s|m|re|ll|ve|d|t)\b/gi,"$1'$2").replace(/(\w)'\s+(s|m|re|ll|ve|d|t)\b/gi,"$1'$2")}
 var VT={im:'i am',ive:'i have',id:'i would',its:'it is',hes:'he is',shes:'she is',thats:'that is',whats:'what is',wheres:'where is',whos:'who is',hows:'how is',whens:'when is',theres:'there is',theyre:'they are',youre:'you are',theyll:'they will',youll:'you will',itll:'it will',lets:'let us',cant:'can not',cannot:'can not',wont:'will not'};
 var CT={color:'colour',colors:'colours',favorite:'favourite',gray:'grey',center:'centre',theater:'theatre',neighbor:'neighbour',practice:'practise',practicing:'practising',mom:'mum',math:'maths',kilometer:'kilometre',kilometers:'kilometres',km:'kilometres',okay:'ok',vietnam:'viet nam',tshirt:'t shirt',icecream:'ice cream',hanoi:'ha noi',theaters:'theatres',centers:'centres',neighbors:'neighbours',neighborhood:'neighbourhood',favorites:'favourites',colorful:'colourful',behavior:'behaviour',labor:'labour',honor:'honour',traveled:'travelled',traveling:'travelling',traveler:'traveller',travelers:'travellers',canceled:'cancelled',jewelry:'jewellery',program:'programme',programs:'programmes',meter:'metre',meters:'metres',liter:'litre',liters:'litres',learned:'learnt',dreamed:'dreamt',burned:'burnt',spelled:'spelt',skillful:'skilful',fulfill:'fulfil',toward:'towards',airplane:'aeroplane',license:'licence',defense:'defence',percent:'per cent',alot:'a lot'};
@@ -39,16 +43,19 @@ function go(it,v){var A=[],full=null,best=0,r={ok:false,nhac:[]};
  if(best){r.ok=true;var u=v.trim(),d=it.a[0];
   if(it.bank||it.long||full){if(!/^[^\w]*[A-Z0-9]/.test(sach(u)))r.nhac.push('viết hoa đầu câu');if(/(^|\s)i('|\s|$)/.test(sach(u)))r.nhac.push('viết hoa chữ I');if(!/[.?!]["”]?$/.test(u))r.nhac.push('thêm dấu cuối câu')}
   if(tho(d)==tho(u)&&dau(u)<dau(d))r.nhac.push('viết dấu ’ như trong “'+(d.match(/\S*\w['’]\w\S*/)||[d])[0].replace(/[.,!?]+$/,'')+'”');
+  if(!/\d/.test(d)&&/(^|[^\w'’])[l1|](?=[mtsnfdv]|['’`´]|\s)/.test(u)&&/(^|\W)I/.test(sach(u)))r.nhac.push('gõ chữ I hoa, đừng gõ nhầm chữ l (chữ lờ)');
   if(best==2)r.nhac.push('viết đúng khoảng cách: “'+d+'”');return r}
  if(/[^\x00-\x7f’‘“”´–—…\u00a0\u200b-\u200d]/.test(v)&&/[\u0300-\u036fđĐ]/.test(v.normalize('NFD')))r.go=true;
  var x=chuan(it.a[0]).split(' '),y=chuan(v).split(' '),du=y.filter(function(w){var i=x.indexOf(w);if(i>=0){x.splice(i,1);return false}return true});
- if(!it.bank&&!it.long)r.loi='Em xem lại chính tả rồi sửa nhé.';
- else if(du.length)r.loi='Em xem lại '+du.slice(0,3).map(function(w){return'“'+w+'”'}).join(', ')+' nhé.';
+ /* chỉ ra đúng chữ em đã gõ, không phải chữ máy đã đổi */
+ var go0=[];du.forEach(function(w){v.trim().split(/\s+/).some(function(t){t=t.replace(/^[^\w]+|[.,!?;:"”]+$/g,'');if(t&&go0.indexOf(t)<0&&chuan(t).split(' ').indexOf(w)>=0){go0.push(t);return true}})});
+ if(!it.bank&&!it.long)r.loi=giong(it.a[0],v)?'Chỗ này cần viết đúng dấu ’.':'Em so từng chữ với đáp án nhé.';
+ else if(du.length)r.loi=go0.length?'Chỗ cần sửa: '+go0.slice(0,3).map(function(w){return'“'+w+'”'}).join(', ')+'.':'';
  else if(x.length)r.loi='Câu của em còn thiếu '+x.length+' từ.';
- else r.loi='Đủ từ rồi, em xem lại thứ tự các từ nhé.';
- if(cau&&giong(it.a[0],v))r.loi='Các từ đúng rồi, em xem lại dấu câu nhé.';
+ else r.loi='Em dùng đủ từ rồi, chỉ sai thứ tự.';
+ if(cau&&giong(it.a[0],v))r.loi='Các từ đúng rồi, chỉ sai dấu câu.';
  return r}
-var GO='Máy đang gõ tiếng Việt có dấu nên chữ bị đổi. Em chuyển bàn phím sang tiếng Anh (EN) rồi gõ lại nhé. Lần này không tính là sai.';
+var GO='Máy đang gõ tiếng Việt có dấu nên chữ bị đổi. Em chuyển bàn phím sang tiếng Anh (EN) rồi gõ lại nhé. Lần này không tính là sai. Nếu không đổi được, em bấm “Xem đáp án”.';
 /* chấm bài viết. Phải có: đủ câu, đúng mẫu, không sai ngữ pháp. Chữ hoa và dấu câu chỉ nhắc, không làm mất điểm */
 function thay(v){return v.replace(/\b(im)\b/gi,"I'm").replace(/(^|[^\w'])i(?=$|[^\w])/g,'$1I').replace(/\bits\b/gi,function(z){return z[0]+"t's"}).replace(/\b(he|she|that|what|where|who|how|there|let)s\b/gi,"$1's").replace(/\b(they|you)re\b/gi,"$1're").replace(/\b(they|you)ll\b/gi,"$1'll").replace(/\bid like\b/gi,"I'd like")
   .replace(/\b(is|are|was|were|do|does|did|could|should|would|has|have)nt\b/gi,"$1n't").replace(/\bcant\b/gi,"can't").replace(/\bwont\b/gi,"won't").replace(/\b(name)s (?=[A-Z])/g,"$1's ").replace(/(^|[.!?,]\s*)(i|we)ll (?=[a-z])/gi,"$1$2'll ").replace(/\bfavorite\b/gi,'favourite').replace(/\bcolor\b/gi,'colour').replace(/\s+/g,' ')}
