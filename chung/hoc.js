@@ -178,7 +178,7 @@ var R={
  pq:function(it,b){
   var nghe=!!it.lines,h=head(it,nghe?'Listening':'Reading');
   if(nghe)h+='<div class="psg nghe"><p class="mut">'+esc(it.title||'Bài nghe')+'</p><div class="tools"><button id="pa">Nghe bài</button><button id="ps">Nghe chậm</button><button id="pt" disabled>Xem lời bài nghe</button></div><div class="dl hide" id="tr">'+it.lines.map(function(l,i){return'<button class="ln'+(i%2?' b':'')+'" data-i="'+i+'"><span class="sp">'+esc(l[0])+'</span><span class="en">'+hl(l[1])+'</span><span class="vi'+(st.vi?'':' hide')+'">'+esc(l[2]||'')+'</span></button>'}).join('')+'</div></div>';
-  else h+='<details class="psg" open><summary>'+esc(it.title||'Bài đọc')+'</summary><div class="tools"><button data-tg="pv" aria-pressed="'+(st.vi?'true':'false')+'">Dịch bài đọc</button></div>'+it.text.map(function(p){return'<p class="pp">'+hl(p[0])+'</p><p class="vi pv'+(st.vi?'':' hide')+'">'+esc(p[1]||'')+'</p>'}).join('')+'</details>';
+  else h+=TD.ve({id:KHOA.key+(it.title||''),t:(it.title||'Bài đọc').replace(/^Bài đọc: /,''),src:KHOA.title,hien:st.vi,ps:it.text.map(function(p){return{h:hl(p[0]),vi:p[1]||''}})});
   var tf=it.o&&it.fixed,opts=it.o?(tf?it.o.map(function(x,i){return{x:x,i:i}}).sort(function(a,c){return it.order.indexOf(a.x)-it.order.indexOf(c.x)}):mix(it.o.map(function(x,i){return{x:x,i:i}}))):null;
   h+='<p class="sent">'+gapped(it.q)+'</p>'+tools(it);
   h+=opts?'<div class="ops'+(it.one||tf?' one':'')+'">'+opts.map(function(o){return'<button data-i="'+o.i+'">'+esc(o.x)+'</button>'}).join('')+'</div>':'<label class="mut" for="in">Em gõ đáp án (tối đa '+(it.max||3)+' từ):</label><input class="t" id="in" autocomplete="off" autocapitalize="off" spellcheck="false">';
@@ -187,7 +187,6 @@ var R={
   if(nghe){$('#pa').onclick=function(){play(false)};$('#ps').onclick=function(){play(true)};if(it.auto)setTimeout(function(){play(false)},400);
    $('#pt').onclick=function(){$('#tr').classList.toggle('hide')};
    $$('#tr .ln').forEach(function(x){x.onclick=function(){var l=it.lines[+x.dataset.i];stop();x.classList.add('on');speak(l[1],l[3],false,function(){x.classList.remove('on')})}})}
-  else{var v=$('[data-tg=pv]');v.onclick=function(){var on=v.getAttribute('aria-pressed')!='true';v.setAttribute('aria-pressed',on);$$('.pv').forEach(function(x){x.classList.toggle('hide',!on)})}}
   function fin(){if(nghe){$('#pt').disabled=false}}
   if(opts){foot('<p class="mut" style="margin:0">'+(nghe?'Nghe bài rồi chọn đáp án. Em được nghe lại nhiều lần.':'Đọc bài rồi chọn đáp án.')+'</p>');
    $$('.ops button').forEach(function(x){x.onclick=function(){var ok=x.dataset.i=='0';score(it,ok);$$('.ops button').forEach(function(z){z.disabled=true;if(z.dataset.i=='0')z.classList.add('y')});if(!ok)x.classList.add('n');fin();verdict(ok,it,it.o[0])}})}
@@ -233,7 +232,7 @@ function check(it,get,ok,ans){
  inp.oninput=function(){$('#c').disabled=!inp.value.trim()};
  inp.onkeydown=function(e){if(e.key=='Enter'&&inp.value.trim()&&!it._done){e.preventDefault();$('#c').click()}};
  $('#c').onclick=function(){var v=get(),y=ok(v);score(it,y);inp.disabled=true;verdict(y,it,ans)};
- setTimeout(function(){inp.focus()},50);
+ setTimeout(function(){if(!it.text)inp.focus()},50);
 }
 function wireRec(it){
  var btn=$('#rc'),me=$('#me'),hd=$('#hd'),SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,mr=null,chunks=[],url=null,on=false,sr=null;

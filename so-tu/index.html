@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sổ từ của em</title>
+<meta name="theme-color" content="#ffe58a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung/hoc.css">
+<style>:root{--acc:#ffe58a;--acc2:#fff8dd}
+[hidden]{display:none!important}
+main.in{padding:20px 18px 40px}
+.tb{display:flex;gap:8px;flex-wrap:wrap}.tb button,.tb a{font-weight:700}
+.tb .on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.loc{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.loc label,.f label{display:grid;gap:2px;font-size:15px;color:var(--mut)}
+input,select{font:inherit;color:inherit;border:2px solid var(--line);border-radius:12px;padding:6px 10px;min-height:46px;width:100%;background:#fff}
+.w{border-bottom:2px solid var(--line);padding:12px 0;display:grid;gap:4px}
+.w .d{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.w .d b{font-size:21px;overflow-wrap:anywhere}.w .d i{font:400 16px system-ui,"Segoe UI",sans-serif;color:var(--mut)}
+.w .v{color:#17603a;font-weight:700}.w .v.k{color:#a33a16}
+.w q,.the q{quotes:none;font:400 17px/1.5 Georgia,"Noto Serif",serif}
+.w small,.mut{font-size:15px;color:var(--mut)}
+.w .tb button{min-height:44px;font-size:15px;padding:2px 12px}
+mark{background:#ffe58a;color:inherit;border-radius:3px}
+.the{border:1px solid #dcd8cb;border-radius:6px;background:#fffefa;box-shadow:0 8px 22px #07525c1f;padding:26px 20px;display:grid;gap:12px;text-align:center;min-height:230px;align-content:center}
+.the .to{font-size:34px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.the .v{font-size:23px;font-weight:700;color:#17603a}
+.hai{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hai button,.lon{min-height:56px;font-weight:700}
+.lon{background:var(--sea);color:#fff;border-color:var(--sea)}
+.trong{border:2px dashed var(--line);border-radius:18px;padding:22px 18px;display:grid;gap:10px}
+@media print{.hero .tb,.loc,.w .tb,.tb,.back{display:none!important}.w{break-inside:avoid;padding:6px 0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../chung/so-tu.js?v=1"></script>
+<script>
+(function(){
+var app=document.getElementById('app'),tab='ds',tu='',ng='',sua=null,EM=window.speechSynthesis;
+function $(s){return app.querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function on(s,f){app.querySelectorAll(s).forEach(function(b){b.onclick=function(){f(b)}})}
+function noi(s){if(!EM)return;EM.cancel();var u=new SpeechSynthesisUtterance(s);u.lang='en-GB';u.rate=.85;EM.speak(u)}
+function re(x){return new RegExp('(^|[^A-Za-z])('+[x.f,x.k].filter(Boolean).map(function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/'/g,"['’]")}).join('|')+')(?![A-Za-z])','i')}
+function cau(x,che){if(!x.ex)return'';var m=re(x).exec(x.ex);if(!m)return che?'':esc(x.ex);var i=m.index+m[1].length;return esc(x.ex.slice(0,i))+(che?'<b>______</b>':'<mark>'+esc(m[2])+'</mark>')+esc(x.ex.slice(i+m[2].length))}
+function lich(x){var d=Math.ceil((x.due-Date.now())/864e5);return d<=0?'Cần ôn hôm nay':'Ôn lại sau '+d+' ngày'}
+function noidoc(x){return /^[a-z0-9-]+\/[a-z.]*$/.test(x.url||'')?'<a href="../'+esc(x.url)+'">'+esc(x.src||'Bài đọc')+'</a>':esc(x.src||'Em tự thêm')}
+function khung(h){var A=SOTU.tatca(),c=SOTU.canon().length;
+ app.innerHTML='<header class="hero"><div class="in"><a class="back" href="../index.html">Trang chính</a><h1>Sổ từ của em</h1><p>'+(A.length?'Em đã lưu '+A.length+' từ. '+(c?'Hôm nay cần ôn '+c+' từ.':'Hôm nay không có từ nào đến hạn ôn.'):'Từ em đánh dấu trong các bài đọc sẽ nằm ở đây.')+'</p><div class="tb"><button data-t="ds" class="'+(tab=='ds'?'on':'')+'">Danh sách</button><button data-t="on" class="'+(tab=='on'?'on':'')+'">Ôn tập'+(c?' ('+c+')':'')+'</button></div></div></header><main class="in">'+h+'</main>';
+ on('[data-t]',function(b){tab=b.dataset.t;sua=null;tab=='on'?batdau():ds()})}
+/* ---- danh sách ---- */
+function ds(){var A=SOTU.tatca();
+ if(!A.length)khung('<div class="trong"><h2>Sổ còn trống</h2><p>Em mở một bài đọc, chạm vào từ chưa biết, rồi bấm “Đánh dấu và lưu vào Sổ từ”. Từ đó sẽ được tô vàng trong bài và xuất hiện ở đây kèm câu ví dụ.</p></div>'+them());
+ else{var S=A.map(function(x){return x.src||''}).filter(function(x,i,a){return a.indexOf(x)==i}).sort(function(a,b){return a.localeCompare(b,'vi',{numeric:true})});if(ng&&S.indexOf(ng)<0)ng='';
+  khung('<div class="loc"><label>Tìm từ<input id="tim" type="search" autocomplete="off" value="'+esc(tu)+'"></label><label>Bài đọc<select id="ng"><option value="">Tất cả</option>'+S.map(function(s){return'<option value="'+esc(s)+'"'+(s==ng?' selected':'')+'>'+esc(s||'Em tự thêm')+'</option>'}).join('')+'</select></label></div><div id="l"></div>'+them()+'<div class="tb"><button id="cp">Sao chép danh sách</button><button id="in">In danh sách</button></div><p class="mut" id="tb" role="status"></p><p class="mut">Sổ từ lưu trên máy này. Nếu xóa dữ liệu trình duyệt hoặc đổi máy, em sẽ không thấy các từ này nữa, vì vậy thỉnh thoảng em nên sao chép hoặc in ra.</p>');
+  $('#tim').oninput=function(){tu=this.value;ve()};$('#ng').onchange=function(){ng=this.value;ve()};
+  $('#in').onclick=function(){print()};
+  $('#cp').onclick=function(){var t=loc().map(function(x){return x.w+(x.ip?' '+x.ip:'')+': '+(x.vi||'')+(x.ex?'\n   '+x.ex:'')}).join('\n');function ok(){$('#tb').textContent='Đã sao chép. Em dán vào Zalo hoặc Word nhé.'}
+   function cu(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var r=document.execCommand('copy');a.remove();if(r)ok();else $('#tb').textContent='Máy không cho sao chép. Em dùng nút In nhé.'}
+   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,cu);else cu()};ve()}
+ $('#tf').onsubmit=function(e){e.preventDefault();var w=$('#tw').value.trim(),v=$('#tv').value.trim();if(!w)return;if(SOTU.tim(w)){$('#tl').textContent='Từ này đã có trong sổ.';return}SOTU.luu({w:w,f:w,vi:v});tu='';ng='';ds()}}
+function them(){return'<form class="f lv" id="tf"><h2>Tự thêm một từ</h2><div class="loc"><label>Từ tiếng Anh<input id="tw" lang="en" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="60"></label><label>Nghĩa<input id="tv" autocomplete="off" maxlength="120"></label></div><button>Thêm vào sổ</button><p class="mut" id="tl" role="status"></p></form>'}
+function loc(){var t=SOTU.ma(tu);return SOTU.tatca().filter(function(x){return(!ng||x.src==ng)&&(!t||(x.k+' '+(x.f||'')+' '+(x.vi||'').toLowerCase()).indexOf(t)>=0)})}
+function ve(){var L=loc();$('#l').innerHTML=L.length?L.map(function(x){var e=sua==x.k;return'<div class="w" data-k="'+esc(x.k)+'"><div class="d"><b lang="en">'+esc(x.w)+'</b>'+(x.ip?'<i>'+esc(x.ip)+'</i>':'')+'</div>'+(e?'<label class="mut">Nghĩa<input data-i maxlength="120" value="'+esc(x.vi)+'"></label>':'<p class="v'+(x.vi?'':' k')+'">'+esc(x.vi||'Chưa có nghĩa, em bấm Sửa nghĩa để ghi.')+'</p>')+(x.ex?'<q lang="en">'+cau(x)+'</q>':'')+'<small>'+noidoc(x)+' · Mức nhớ '+(x.b||0)+'/5 · '+lich(x)+'</small><div class="tb"><button data-n>Nghe</button><button data-s>'+(e?'Lưu nghĩa':'Sửa nghĩa')+'</button><button data-x>Xóa</button></div></div>'}).join(''):'<p class="mut">Không có từ nào khớp.</p>';
+ function k(b){return b.closest('.w').dataset.k}
+ on('[data-n]',function(b){noi(SOTU.tim(k(b)).w)});
+ on('[data-s]',function(b){var w=k(b);if(sua==w){SOTU.luu({w:w,vi:$('[data-i]').value.trim(),f:undefined});sua=null}else sua=w;ve();var i=$('[data-i]');if(i){i.focus();i.onkeydown=function(z){if(z.key=='Enter'&&!z.isComposing)i.closest('.w').querySelector('[data-s]').click()}}});
+ on('[data-x]',function(b){if(confirm('Xóa từ “'+SOTU.tim(k(b)).w+'” khỏi sổ?')){SOTU.xoa(k(b));ds()}})}
+/* ---- ôn tập: từ mới xem thẻ rồi tự đánh giá; từ đã nhớ 2 lần trở lên thì gõ lại ---- */
+var Q=[],i=0,dung=0,them_=0;
+function tron(a){a=a.slice();for(var n=a.length-1;n>0;n--){var j=Math.random()*(n+1)|0,t=a[n];a[n]=a[j];a[j]=t}return a}
+function batdau(){Q=tron(SOTU.canon()).slice(0,15);i=dung=0;them_=0;the()}
+function the(){var A=SOTU.tatca();
+ if(!Q.length)return khung('<div class="trong"><h2>'+(A.length?'Hôm nay em đã ôn xong':'Chưa có từ để ôn')+'</h2><p>'+(A.length?'Các từ sẽ tự quay lại sau 1, 3, 7, 14 và 30 ngày để em nhớ lâu.':'Em đánh dấu từ trong bài đọc trước nhé.')+'</p>'+(A.length?'<button class="lon" id="nua">Ôn thêm 10 từ bất kỳ</button>':'')+'</div>'),$('#nua')&&($('#nua').onclick=function(){Q=tron(SOTU.tatca()).slice(0,10);i=dung=0;them_=1;the()});
+ if(i>=Q.length){var c=SOTU.canon().length;khung('<div class="trong"><h2>Xong lượt ôn!</h2><p>Em nhớ '+dung+'/'+Q.length+' từ. '+(dung<Q.length&&!them_?'Từ chưa nhớ sẽ quay lại vào ngày mai.':'')+'</p>'+(c?'<button class="lon" id="nua">Ôn tiếp '+Math.min(c,15)+' từ</button>':'')+'</div>');if(c)$('#nua').onclick=batdau;return}
+ var x=Q[i],go=(x.b||0)>=2&&x.vi,h='<p class="mut">Từ '+(i+1)+'/'+Q.length+'</p>';
+ if(go){khung(h+'<form id="g" class="the"><p class="v">'+esc(x.vi)+'</p>'+(cau(x,1)?'<q lang="en">'+cau(x,1)+'</q>':'')+'<label class="mut">Em gõ từ tiếng Anh<input id="v" lang="en" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></label><button class="lon">Kiểm tra</button></form><div id="kq" role="status"></div>');$('#v').focus({preventScroll:true});
+  $('#g').onsubmit=function(e){e.preventDefault();var v=SOTU.ma($('#v').value);if(!v)return;var ok=v==x.k||v==x.f;$('#v').disabled=true;$('#g button').hidden=true;noi(x.w);$('#kq').innerHTML='<div class="trong"><p><b>'+(ok?'Great! Đúng rồi.':'Chưa đúng. Đáp án là “'+esc(x.w)+'”.')+'</b> '+esc(x.ip||'')+'</p>'+(x.ex?'<q lang="en">'+cau(x)+'</q>':'')+'<button class="lon" id="t">Từ tiếp theo</button></div>';$('#t').onclick=function(){cham(x,ok)};$('#t').focus()}}
+ else{khung(h+'<div class="the"><p class="to" lang="en">'+esc(x.w)+'</p>'+(x.ip?'<p class="mut" style="font-family:system-ui">'+esc(x.ip)+'</p>':'')+(x.ex?'<q lang="en">'+cau(x)+'</q>':'')+'<p class="v" id="n" hidden>'+esc(x.vi||'Từ này chưa có nghĩa. Em ghi nghĩa trong Danh sách nhé.')+'</p><div class="tb" style="justify-content:center"><button id="ng2">Nghe</button></div></div><div id="p"><button class="lon" id="xem" style="width:100%">Nhớ lại nghĩa, rồi bấm để xem</button></div>');
+  $('#ng2').onclick=function(){noi(x.w)};$('#xem').onclick=function(){$('#n').hidden=false;$('#p').innerHTML='<div class="hai"><button id="k">Em chưa nhớ</button><button id="o" class="lon">Em nhớ đúng</button></div>';$('#k').onclick=function(){cham(x,false)};$('#o').onclick=function(){cham(x,true)}}}}
+function cham(x,ok){if(!them_)SOTU.cham(x.k,ok);if(ok)dung++;i++;the();scrollTo(0,0)}
+window.addEventListener('storage',function(){if(tab=='ds'&&!sua&&document.activeElement.tagName!='INPUT')ds()});
+if(location.hash=='#on'){tab='on';batdau()}else ds();
+})();
+</script>
+</body>
+</html>

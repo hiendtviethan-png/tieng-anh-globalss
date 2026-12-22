@@ -7,6 +7,7 @@
 <meta name="description" content="Tự học Tiếng Anh lớp 5 trên điện thoại: 20 Unit, 60 buổi nghe, nói, đọc, viết.">
 <meta name="theme-color" content="#a8cdf3">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="../chung/trang-doc.css?v=1">
 <style>
 :root{color-scheme:light;--sun:#a8cdf3;--sun2:#e1eefb;--sea:#07525c;--sea2:#0c7480;--coral:#d93a25;--paper:#fff;--line:#cfdcdb;--soft:#e4f1ef;--ok:#17713d;--okb:#d9f2df;--badb:#ffe1da;--mut:#48666a}
 *{box-sizing:border-box;min-width:0}
@@ -135,6 +136,8 @@ dialog .row{margin-top:16px}
 <body>
 <div id="app"><div class="hero"><div class="in"><h1>Tiếng Anh 5</h1><p>Đang mở bài học…</p></div></div></div>
 <dialog id="dlg"><h2 id="dlgT"></h2><p id="dlgP"></p><div class="row"><button id="dlgY" class="rec"></button><button id="dlgN"></button></div></dialog>
+<script src="../chung/so-tu.js?v=1"></script>
+<script src="../chung/trang-doc.js?v=1"></script>
 <script src="../chung/tieu-hoc.js?v=4"></script>
 <script src="noi-dung-1.js?v=1"></script>
 <script src="noi-dung-2.js?v=1"></script>
@@ -285,7 +288,7 @@ function bam(h,k){foot(h,k);$('#c').onclick=next}
 
 var draw={
 pick:function(it,e,b){var test=e.s==4&&st.cur.s!='R',tries=0,fl=it.pics;
- b.innerHTML=(it.ctx?'<p class="ctx">'+it.ctx+'</p>':'')+pic(it)+'<p class="q">'+it.q+'</p>'+listenBox(it)+'<div class="ops '+(fl?'fl':'')+'">'+mix((fl?it.pics:it.o).map(function(x,i){return'<button data-i="'+i+'">'+(fl?pict(it.pics[i].pic)+'<span>'+it.pics[i].vi+'</span>':x)+'</button>'})).join('')+'</div>';
+ b.innerHTML=(it.ctx?TD.lop(5,it,[it.ctx],test?{dich:0}:{}):'')+pic(it)+'<p class="q">'+it.q+'</p>'+listenBox(it)+'<div class="ops '+(fl?'fl':'')+'">'+mix((fl?it.pics:it.o).map(function(x,i){return'<button data-i="'+i+'">'+(fl?pict(it.pics[i].pic)+'<span>'+it.pics[i].vi+'</span>':x)+'</button>'})).join('')+'</div>';
  foot('<p class="mut" style="margin:0">'+(test?'Chọn một đáp án.':'Chọn một đáp án.')+'</p>');wireListen(it);
  on('.ops button',function(x){var ok=x.dataset.i=='0';tries++;if(tries==1)score(it,e,ok);x.classList.add(ok?'y':'n');
   on('.ops button',function(){});Array.prototype.forEach.call(app.querySelectorAll('.ops button'),function(z){z.disabled=true;if(z.dataset.i=='0')z.classList.add('y')});
@@ -319,7 +322,7 @@ board:function(it,e,b){b.innerHTML='<p class="q">Nhớ lại 8 từ</p><p class=
 hear:function(it,e,b){b.innerHTML='<p class="q">Nghe đoạn văn, chưa nhìn chữ</p><div class="bigcard"><div class="row">'+kid('Emma',104)+kid('Huy',104)+'</div><button class="snd" id="pl">'+IC+'Nghe đoạn văn</button></div><p>Em nghe được những từ nào? Nghe lại một lần nữa nếu cần.</p>'+NV;
  $('#nv').hidden=!noVoice;$('#nvb').onclick=next;cont();$('#c').disabled=true;function free(){if($('#c'))$('#c').disabled=false}$('#pl').onclick=function(){speak(sents(it.s),false,null,free);setTimeout(free,12000)}},
 rule:function(it,e,b){b.innerHTML='<h2>'+it.h+'</h2><div class="pat">'+it.p.map(function(p){return'<div>'+p+'</div>'}).join('')+'</div><div class="ex">'+it.e.map(function(x,i){return'<button data-x="'+i+'">'+x[0]+(x[1]?'<small>'+x[1]+'</small>':'')+'</button>'}).join('')+'</div><p class="note"><b>Ghi nhớ.</b> '+it.n+'</p>';on('[data-x]',function(x){speak(it.e[+x.dataset.x][0])});cont('Em hiểu rồi')},
-read:function(it,e,b){b.innerHTML='<p class="q">Đọc đoạn văn</p><p class="mut">Đọc thầm một lần. Sau đó nghe và đọc to theo.</p><p class="ctx">'+it.s+'</p>'+sndBtn();bindSnd(sents(it.s));cont('Em đọc xong rồi')},
+read:function(it,e,b){b.innerHTML='<p class="q">Đọc đoạn văn</p><p class="mut">Đọc thầm một lần. Sau đó nghe và đọc to theo.</p>'+TD.lop(5,it,[it.s])+sndBtn();bindSnd(sents(it.s));cont('Em đọc xong rồi')},
 say:function(it,e,b){speakTask(it,e,b,it.s,'<p class="q">Nghe rồi nói theo</p><div class="bigcard"><span class="q">'+it.s+'</span>'+(it.vi?'<span class="mut">'+it.vi+'</span>':'')+'</div>')},
 ask:function(it,e,b){speakTask(it,e,b,it.s,'<p class="q">Nghe câu hỏi rồi trả lời thành tiếng</p>'+'<div class="ex"><button id="hq">Hiện câu hỏi</button><button id="hf">Gợi ý cách trả lời</button></div>')},
 talk:function(it,e,b){var w=st.wr.filter(function(x){return x.id==it.wr}).slice(-1)[0];speakTask(it,e,b,null,'<p class="q">'+it.q+'</p><p class="wr" lang="en">'+esc(w?w.t:BANK[it.wr].m)+'</p>')},
