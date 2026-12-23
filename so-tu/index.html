@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../chung/hoc.css">
 <style>:root{--acc:#ffe58a;--acc2:#fff8dd}
 [hidden]{display:none!important}
+#am{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;width:max-content;max-width:calc(100vw - 24px);background:var(--sea);color:#fff;border-radius:12px;padding:10px 16px;font-size:16px}
 main.in{padding:20px 18px 40px}
 .tb{display:flex;gap:8px;flex-wrap:wrap}.tb button,.tb a{font-weight:700}
 .tb .on{background:var(--sea);color:#fff;border-color:var(--sea)}
@@ -34,14 +35,15 @@ mark{background:#ffe58a;color:inherit;border-radius:3px}
 </head>
 <body>
 <div id="app"></div>
-<script src="../chung/so-tu.js?v=1"></script>
+<div id="am" role="status" hidden></div>
+<script src="../chung/so-tu.js?v=2"></script>
 <script>
 (function(){
-var app=document.getElementById('app'),tab='ds',tu='',ng='',sua=null,EM=window.speechSynthesis;
+var app=document.getElementById('app'),tab='ds',tu='',ng='',sua=null,bt=0;
 function $(s){return app.querySelector(s)}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function on(s,f){app.querySelectorAll(s).forEach(function(b){b.onclick=function(){f(b)}})}
-function noi(s){if(!EM)return;EM.cancel();var u=new SpeechSynthesisUtterance(s);u.lang='en-GB';u.rate=.85;EM.speak(u)}
+function noi(s){SOTU.doc(s,function(x){var z=document.getElementById('am');z.textContent=x;z.hidden=!x;clearTimeout(bt);bt=setTimeout(function(){z.hidden=true},6000)})}
 function re(x){return new RegExp('(^|[^A-Za-z])('+[x.f,x.k].filter(Boolean).map(function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/'/g,"['’]")}).join('|')+')(?![A-Za-z])','i')}
 function cau(x,che){if(!x.ex)return'';var m=re(x).exec(x.ex);if(!m)return che?'':esc(x.ex);var i=m.index+m[1].length;return esc(x.ex.slice(0,i))+(che?'<b>______</b>':'<mark>'+esc(m[2])+'</mark>')+esc(x.ex.slice(i+m[2].length))}
 function lich(x){var d=Math.ceil((x.due-Date.now())/864e5);return d<=0?'Cần ôn hôm nay':'Ôn lại sau '+d+' ngày'}
@@ -75,7 +77,7 @@ function the(){var A=SOTU.tatca();
  if(!Q.length)return khung('<div class="trong"><h2>'+(A.length?'Hôm nay em đã ôn xong':'Chưa có từ để ôn')+'</h2><p>'+(A.length?'Các từ sẽ tự quay lại sau 1, 3, 7, 14 và 30 ngày để em nhớ lâu.':'Em đánh dấu từ trong bài đọc trước nhé.')+'</p>'+(A.length?'<button class="lon" id="nua">Ôn thêm 10 từ bất kỳ</button>':'')+'</div>'),$('#nua')&&($('#nua').onclick=function(){Q=tron(SOTU.tatca()).slice(0,10);i=dung=0;them_=1;the()});
  if(i>=Q.length){var c=SOTU.canon().length;khung('<div class="trong"><h2>Xong lượt ôn!</h2><p>Em nhớ '+dung+'/'+Q.length+' từ. '+(dung<Q.length&&!them_?'Từ chưa nhớ sẽ quay lại vào ngày mai.':'')+'</p>'+(c?'<button class="lon" id="nua">Ôn tiếp '+Math.min(c,15)+' từ</button>':'')+'</div>');if(c)$('#nua').onclick=batdau;return}
  var x=Q[i],go=(x.b||0)>=2&&x.vi,h='<p class="mut">Từ '+(i+1)+'/'+Q.length+'</p>';
- if(go){khung(h+'<form id="g" class="the"><p class="v">'+esc(x.vi)+'</p>'+(cau(x,1)?'<q lang="en">'+cau(x,1)+'</q>':'')+'<label class="mut">Em gõ từ tiếng Anh<input id="v" lang="en" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></label><button class="lon">Kiểm tra</button></form><div id="kq" role="status"></div>');$('#v').focus({preventScroll:true});
+ SOTU.san(x.w);if(go){khung(h+'<form id="g" class="the"><p class="v">'+esc(x.vi)+'</p>'+(cau(x,1)?'<q lang="en">'+cau(x,1)+'</q>':'')+'<label class="mut">Em gõ từ tiếng Anh<input id="v" lang="en" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></label><button class="lon">Kiểm tra</button></form><div id="kq" role="status"></div>');$('#v').focus({preventScroll:true});
   $('#g').onsubmit=function(e){e.preventDefault();var v=SOTU.ma($('#v').value);if(!v)return;var ok=v==x.k||v==x.f;$('#v').disabled=true;$('#g button').hidden=true;noi(x.w);$('#kq').innerHTML='<div class="trong"><p><b>'+(ok?'Great! Đúng rồi.':'Chưa đúng. Đáp án là “'+esc(x.w)+'”.')+'</b> '+esc(x.ip||'')+'</p>'+(x.ex?'<q lang="en">'+cau(x)+'</q>':'')+'<button class="lon" id="t">Từ tiếp theo</button></div>';$('#t').onclick=function(){cham(x,ok)};$('#t').focus()}}
  else{khung(h+'<div class="the"><p class="to" lang="en">'+esc(x.w)+'</p>'+(x.ip?'<p class="mut" style="font-family:system-ui">'+esc(x.ip)+'</p>':'')+(x.ex?'<q lang="en">'+cau(x)+'</q>':'')+'<p class="v" id="n" hidden>'+esc(x.vi||'Từ này chưa có nghĩa. Em ghi nghĩa trong Danh sách nhé.')+'</p><div class="tb" style="justify-content:center"><button id="ng2">Nghe</button></div></div><div id="p"><button class="lon" id="xem" style="width:100%">Nhớ lại nghĩa, rồi bấm để xem</button></div>');
   $('#ng2').onclick=function(){noi(x.w)};$('#xem').onclick=function(){$('#n').hidden=false;$('#p').innerHTML='<div class="hai"><button id="k">Em chưa nhớ</button><button id="o" class="lon">Em nhớ đúng</button></div>';$('#k').onclick=function(){cham(x,false)};$('#o').onclick=function(){cham(x,true)}}}}

@@ -55,6 +55,7 @@
 .td-tra .ip{font:400 17px system-ui,"Segoe UI",Roboto,sans-serif;color:#48666a}
 .td-tra .ng{font-size:20px;font-weight:700;color:#17603a}
 .td-tra .nho{font-size:15px;color:#48666a}
+.td-tra [hidden]{display:none}
 .td-tra .r{display:flex;flex-wrap:wrap;gap:8px}
 .td-tra button{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:4px 12px;border-radius:12px;border:2px solid #cfdcdb;background:#fff;color:#07525c;cursor:pointer}
 .td-tra .chinh{background:#07525c;border-color:#07525c;color:#fff;flex:1 1 170px}

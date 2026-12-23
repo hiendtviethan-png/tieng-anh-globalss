@@ -3,7 +3,7 @@
        fd: tệp bản dịch trong chung/dich, thi: 1 = đang thi (không dịch, không tra), dich: 0 = ẩn nút dịch, day: 1 = lấp đầy khung, be: 1 = chữ tiểu học} */
 window.TD=(function(){
 var goc=(document.currentScript&&document.currentScript.src||'../chung/trang-doc.js').replace(/trang-doc\.js.*$/,''),
- DS={},n=0,nho={},CO=[16,18,21,24],G=36,tra=null,EM=window.speechSynthesis;
+ DS={},n=0,nho={},CO=[16,18,21,24],G=36,tra=null;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function lay(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
 function dat(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -95,11 +95,11 @@ function gan(e,o){
   d.className='td-tra';d.setAttribute('role','dialog');d.setAttribute('aria-label','Tra từ '+s);
   d.innerHTML='<div class="h"><h3>'+esc(s)+'</h3><button type="button" data-x aria-label="Đóng bảng tra từ">Đóng</button></div>'+(t&&(t.ip||t.w!=SOTU.ma(s))?'<p class="ip">'+(t.w!=SOTU.ma(s)?'Từ gốc: <b>'+esc(t.w)+'</b> ':'')+esc(t.ip)+'</p>':'')+
   '<p class="ng">'+(nghia?esc(nghia):TU?'<span class="nho">'+(/^[A-Z]/.test(s)?'Có thể là tên riêng. ':'Chưa có nghĩa sẵn. ')+'Em xem bản dịch của đoạn rồi tự ghi nghĩa.</span>':'Đang mở từ điển…')+'</p>'+(ph&&ph.length?'<p class="nho">'+esc(ph.join(' · '))+'</p>':'')+
-  '<div class="r"><button type="button" data-n>Nghe</button>'+(a>0&&TW[a-1].closest('p')==TW[a].closest('p')&&b-a<5?'<button type="button" data-tr>+ từ trước</button>':'')+(b<TW.length-1&&TW[b+1].closest('p')==TW[b].closest('p')&&b-a<5?'<button type="button" data-sa>+ từ sau</button>':'')+(o.dich===0||isNaN(pi)?'':'<button type="button" data-d>Dịch đoạn này</button>')+'</div><p class="dv" hidden></p>'+
+  '<div class="r"><button type="button" data-n>Nghe</button>'+(a>0&&TW[a-1].closest('p')==TW[a].closest('p')&&b-a<5?'<button type="button" data-tr>+ từ trước</button>':'')+(b<TW.length-1&&TW[b+1].closest('p')==TW[b].closest('p')&&b-a<5?'<button type="button" data-sa>+ từ sau</button>':'')+(o.dich===0||isNaN(pi)?'':'<button type="button" data-d>Dịch đoạn này</button>')+'</div><p class="nho am" role="status" hidden></p><p class="dv" hidden></p>'+
   '<label>Nghĩa em muốn ghi nhớ<input maxlength="120" autocomplete="off" value="'+esc(c?c.vi:nghia)+'"></label><div class="r"><button type="button" class="chinh" data-l>'+(c?'Lưu lại nghĩa':'Đánh dấu và lưu vào Sổ từ')+'</button>'+(c?'<button type="button" class="co" data-b>Bỏ đánh dấu</button>':'')+'</div>';
   document.body.appendChild(d);tra=d;var f=function(x){return d.querySelector(x)};
   d.addEventListener('keydown',function(k){k.stopPropagation();if(k.key=='Escape')dongTra();if(k.key=='Enter'&&k.target.tagName=='INPUT')f('[data-l]').click()});
-  f('[data-x]').onclick=dongTra;f('[data-n]').onclick=function(){noi(s)};
+  f('[data-x]').onclick=dongTra;f('[data-n]').onclick=function(){noi(s,function(x){var z=f('.am');z.textContent=x;z.hidden=!x})};SOTU.san(s);
   if(f('[data-tr]'))f('[data-tr]').onclick=function(){ve_bang(a-1,b,gop(a-1,b))};if(f('[data-sa]'))f('[data-sa]').onclick=function(){ve_bang(a,b+1,gop(a,b+1))};
   if(f('[data-d]'))f('[data-d]').onclick=function(){var p=f('.dv');canDich(function(){p.textContent=dichDoan(pi)||'Đoạn này chưa có bản dịch.';p.hidden=false;p.scrollIntoView({block:'nearest'})})};
   f('[data-l]').onclick=function(){var g=t?t.w:s,ok=SOTU.luu({w:c?c.w:g,f:s,ip:t?t.ip:'',vi:f('input').value.trim(),ex:cauChua(a)||undefined,src:o.src||'',url:duong()});tatCa();if(ok){dongTra();baoLuu(c?c.w:g);if(q('[data-hb]')&&!q('[data-hb]').hidden)hd(false)}else f('.dv').hidden=false,f('.dv').textContent='Máy không cho lưu. Em tắt chế độ ẩn danh rồi thử lại.'};
@@ -115,7 +115,7 @@ function duong(){return location.pathname.split('/').slice(-2).join('/')}
 function tuDien(cb){if(TU)return cb();tai('tu-dien.js?v=1',function(ok){moTu();if(!TU&&!ok)TU={};cb()})}
 function tatCa(){Object.keys(DS).forEach(function(i){if(document.getElementById(i))DS[i]._mau&&DS[i]._mau();else delete DS[i]})}
 function dongTra(){if(tra){tra.remove();tra=null}document.querySelectorAll('.td-cot .td-w.dang').forEach(function(w){w.classList.remove('dang')})}
-function noi(s){if(window.TD.doc)return window.TD.doc(s);if(!EM)return;EM.cancel();var u=new SpeechSynthesisUtterance(s);u.lang='en-GB';u.rate=.85;EM.speak(u)}
+function noi(s,bao){SOTU.doc(s,bao)}
 document.addEventListener('pointerdown',function(v){if(tra&&!tra.contains(v.target)&&!v.target.closest('.td-w'))dongTra()});
 /* rời bài học thì đóng bảng và bỏ chế độ mở rộng */
 new MutationObserver(function(){if(document.documentElement.style.overflow=='hidden'&&!document.querySelector('.td.full'))document.documentElement.style.overflow='';if(tra&&!document.querySelector('.td-cot .td-w.dang'))dongTra()}).observe(document.documentElement,{childList:true,subtree:true});
